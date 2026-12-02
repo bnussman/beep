@@ -5,6 +5,7 @@ import { db } from "./db";
 import { productEnum, payments, storeEnum } from "../../drizzle/schema";
 import { getActivePayments } from "../logic/payments";
 import { subscribers } from "@banksnussman/revenuecat/v1";
+import { listPurchases } from "@banksnussman/revenuecat/v2";
 
 type Product = (typeof productEnum.enumValues)[number];
 type Store = (typeof storeEnum.enumValues)[number];
@@ -68,6 +69,55 @@ export async function syncUserPayments(userId: string) {
       } catch (error) {
         console.error("payment might already be stored", error);
       }
+    }
+  }
+
+  return await getActivePayments(userId);
+}
+
+/**
+ * Syncs a user's payments from RevenueCat
+ * @returns the user's active payments
+ */
+export async function syncUserPaymentsv2(userId: string) {
+  if (!userId) {
+    throw new Error("No user id provided when syncing payments.");
+  }
+
+  if (!REVENUE_CAT_SECRET) {
+    throw new Error("No REVENUE_CAT_SECRET in env.");
+  }
+
+  const { data } = await listPurchases({
+    method: "GET",
+    path: {
+      customer_id: userId,
+      project_id: 'projd7da55a3',
+    },
+    throwOnError: true,
+    headers: {
+      accept: "application/json",
+      Authorization: `Bearer ${REVENUE_CAT_SECRET}`,
+    },
+  });
+
+  for (const purchase of data.items) {
+    const productId = purchase.product_id as Product;
+    const created = new Date(purchase.purchased_at);
+
+    try {
+      await db.insert(payments).values({
+        id: purchase.id,
+        user_id: userId,
+        store: purchase.store as Store,
+        storeId: purchase.store_purchase_identifier,
+        price: String(productPrice[productId]),
+        productId,
+        created,
+        expires: new Date(created.getTime() + productExpireTimes[productId]),
+      });
+    } catch (error) {
+      console.error("payment might already be stored", error);
     }
   }
 
