@@ -22,6 +22,12 @@ export const productExpireTimes: Record<Product, number> = {
   top_of_beeper_list_3_hours: 3 * 60 * 60 * 1000,
 };
 
+const productIdToProductSlug: Record<string, Product> = {
+  "prod44973ec22c": "top_of_beeper_list_1_hour",
+  'prod2b730f7c44': "top_of_beeper_list_2_hours",
+  'prodaaf983f76b': 'top_of_beeper_list_3_hours'
+};
+
 /**
  * Syncs a user's payments from RevenueCat
  * @returns the user's active payments
@@ -101,8 +107,10 @@ export async function syncUserPaymentsv2(userId: string) {
     },
   });
 
+  console.log("next page", data.next_page)
+
   for (const purchase of data.items) {
-    const productId = purchase.product_id as Product;
+    const productSlug = productIdToProductSlug[purchase.product_id];
     const created = new Date(purchase.purchased_at);
 
     try {
@@ -111,10 +119,10 @@ export async function syncUserPaymentsv2(userId: string) {
         user_id: userId,
         store: purchase.store as Store,
         storeId: purchase.store_purchase_identifier,
-        price: String(productPrice[productId]),
-        productId,
+        price: String(productPrice[productSlug]),
+        productId: productSlug,
         created,
-        expires: new Date(created.getTime() + productExpireTimes[productId]),
+        expires: new Date(created.getTime() + productExpireTimes[productSlug]),
       });
     } catch (error) {
       console.error("payment might already be stored", error);
