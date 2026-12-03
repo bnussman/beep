@@ -50,9 +50,13 @@ export async function syncUserPayments(userId: string) {
     data.subscriber.non_subscriptions,
   ) as Product[];
 
+  let paymentCount = 0;
+
   for (const product of products) {
     for (const paymentItem of data.subscriber.non_subscriptions[product]) {
       const created = new Date(paymentItem.purchase_date);
+
+      paymentCount++;
 
       try {
         await db.insert(payments).values({
@@ -70,6 +74,8 @@ export async function syncUserPayments(userId: string) {
       }
     }
   }
+
+ Sentry.logger.info("Payments synced (v1)", { count: paymentCount, userId });
 
   return await getActivePayments(userId);
 }
