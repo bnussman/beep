@@ -158,16 +158,17 @@ export async function syncUserPaymentsv2(userId: string) {
 
   let nextPage: string | null = null;
 
+  const map = new Map<string, any>();
+
   do {
     const data = await listPurchasesPage(userId, nextPage);
 
     nextPage = getNextPageFromUrl(data.next_page);
 
     for (const purchase of data.items) {
+      map.set(purchase.id, purchase);
       const productSlug = productIdToProductSlug[purchase.product_id];
       const created = new Date(purchase.purchased_at);
-
-      console.log(purchase.product_id, productSlug, purchase.status, created);
 
       // try {
       //   await db.insert(payments).values({
@@ -185,6 +186,8 @@ export async function syncUserPaymentsv2(userId: string) {
       // }
     }
   } while (nextPage);
+
+  console.log("purchases", map.size);
 
 
   return await getActivePayments(userId);
