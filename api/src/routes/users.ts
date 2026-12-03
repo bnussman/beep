@@ -218,9 +218,9 @@ export const userRouter = {
       }
 
       const v1Count = await getPaymentsCountv1(userId);
-      console.log("v1Count", v1Count);
+      console.log("API v1 purchase count:", v1Count);
 
-      return await syncUserPaymentsv2(userId);
+      return await syncUserPayments(userId);
     }),
   activePayments: authedProcedure
     .input(activePaymentsInputSchema)

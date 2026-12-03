@@ -104,9 +104,15 @@ export async function getPaymentsCountv1(userId: string) {
 
   const products = Object.values(
     data.subscriber.non_subscriptions,
-  ).flatMap((item) => item) as Product[];
+  ).flatMap((item) => item);
 
-  return products.length;
+  const map = new Map<string, any>();
+
+  for (const product of products) {
+    map.set(product.id, product);
+  }
+
+  return map.size;
 }
 
 /**
@@ -187,7 +193,7 @@ export async function syncUserPaymentsv2(userId: string) {
     }
   } while (nextPage);
 
-  console.log("purchases", map.size);
+  console.log("API v2 purchase count:", map.size);
 
 
   return await getActivePayments(userId);
