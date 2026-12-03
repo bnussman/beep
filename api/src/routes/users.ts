@@ -4,7 +4,7 @@ import { db, writeDB } from "../services/db";
 import { count, eq, sql, like, and, or } from "drizzle-orm";
 import { z } from "zod";
 import { s3 } from "../services/s3";
-import { syncUserPayments, syncUserPaymentsv2 } from "../services/payments";
+import { getPaymentsCountv1, syncUserPayments, syncUserPaymentsv2 } from "../services/payments";
 import { SendMailOptions } from "nodemailer";
 import { email } from "../services/email";
 import { sendNotification } from "../services/notifications";
@@ -217,7 +217,10 @@ export const userRouter = {
         });
       }
 
-      return await syncUserPaymentsv2(userId);
+      const v1Count = await getPaymentsCountv1(userId);
+      console.log("v1Count", v1Count);
+
+      // return await syncUserPaymentsv2(userId);
     }),
   activePayments: authedProcedure
     .input(activePaymentsInputSchema)

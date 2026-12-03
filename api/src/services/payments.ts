@@ -1,6 +1,6 @@
 import * as Sentry from "@sentry/bun";
 import type { Webhook } from "@banksnussman/revenuecat/webhook";
-import { REVENUE_CAT_SECRET, REVENUE_CAT_WEBHOOK_TOKEN } from "../utilities/constants";
+import { REVENUE_CAT_SECRET_V1, REVENUE_CAT_SECRET_V2, REVENUE_CAT_WEBHOOK_TOKEN } from "../utilities/constants";
 import { db } from "./db";
 import { productEnum, payments, storeEnum } from "../../drizzle/schema";
 import { getActivePayments } from "../logic/payments";
@@ -37,7 +37,7 @@ export async function syncUserPayments(userId: string) {
     throw new Error("No user id provided when syncing payments.");
   }
 
-  if (!REVENUE_CAT_SECRET) {
+  if (!REVENUE_CAT_SECRET_V1) {
     throw new Error("No REVENUE_CAT_SECRET in env.");
   }
 
@@ -49,7 +49,7 @@ export async function syncUserPayments(userId: string) {
     throwOnError: true,
     headers: {
       accept: "application/json",
-      Authorization: `Bearer ${REVENUE_CAT_SECRET}`,
+      Authorization: `Bearer ${REVENUE_CAT_SECRET_V1}`,
     },
   });
 
@@ -81,6 +81,68 @@ export async function syncUserPayments(userId: string) {
   return await getActivePayments(userId);
 }
 
+export async function getPaymentsCountv1(userId: string) {
+  if (!userId) {
+    throw new Error("No user id provided when syncing payments.");
+  }
+
+  if (!REVENUE_CAT_SECRET_V1) {
+    throw new Error("No REVENUE_CAT_SECRET in env.");
+  }
+
+  const { data } = await subscribers({
+    method: "GET",
+    path: {
+      app_user_id: userId,
+    },
+    throwOnError: true,
+    headers: {
+      accept: "application/json",
+      Authorization: `Bearer ${REVENUE_CAT_SECRET_V1}`,
+    },
+  });
+
+  const products = Object.values(
+    data.subscriber.non_subscriptions,
+  ).flatMap((item) => item) as Product[];
+
+  return products.length;
+}
+
+/**
+ * Fetches a single page of a customer's purchases from the RevenueCat v2 API
+ */
+async function listPurchasesPage(customerId: string, startingAfter: string | null) {
+  const { data } = await listPurchases({
+    path: {
+      customer_id: customerId,
+      project_id: 'projd7da55a3',
+    },
+    query: startingAfter ? { starting_after: startingAfter } : {},
+    throwOnError: true,
+    headers: {
+      accept: "application/json",
+      Authorization: `Bearer ${REVENUE_CAT_SECRET_V2}`,
+    },
+  });
+
+  return data;
+}
+
+/**
+ * Given a URL like `/v2/projects/proj1ab2c3d4/customers/19b8de26-77c1-49f1-aa18-019a391603e2/purchases?starting_after=purc1a2b3c4d5e`,
+ * this function will return the value of the starting_after query parameter (`purc1a2b3c4d5e` in this case).
+ */
+function getNextPageFromUrl(url: string | null): string | null {
+  if (!url) {
+    return null;
+  }
+
+  const parsedUrl = new URL(url, "https://api.revenuecat.com");
+
+  return parsedUrl.searchParams.get("starting_after");
+}
+
 /**
  * Syncs a user's payments from RevenueCat
  * @returns the user's active payments
@@ -90,44 +152,40 @@ export async function syncUserPaymentsv2(userId: string) {
     throw new Error("No user id provided when syncing payments.");
   }
 
-  if (!REVENUE_CAT_SECRET) {
+  if (!REVENUE_CAT_SECRET_V2) {
     throw new Error("No REVENUE_CAT_SECRET in env.");
   }
 
-  const { data } = await listPurchases({
-    method: "GET",
-    path: {
-      customer_id: userId,
-      project_id: 'projd7da55a3',
-    },
-    throwOnError: true,
-    headers: {
-      accept: "application/json",
-      Authorization: `Bearer ${REVENUE_CAT_SECRET}`,
-    },
-  });
+  let nextPage: string | null = null;
 
-  console.log("next page", data.next_page)
+  do {
+    const data = await listPurchasesPage(userId, nextPage);
 
-  for (const purchase of data.items) {
-    const productSlug = productIdToProductSlug[purchase.product_id];
-    const created = new Date(purchase.purchased_at);
+    nextPage = getNextPageFromUrl(data.next_page);
 
-    try {
-      await db.insert(payments).values({
-        id: purchase.id,
-        user_id: userId,
-        store: purchase.store as Store,
-        storeId: purchase.store_purchase_identifier,
-        price: String(productPrice[productSlug]),
-        productId: productSlug,
-        created,
-        expires: new Date(created.getTime() + productExpireTimes[productSlug]),
-      });
-    } catch (error) {
-      console.error("payment might already be stored", error);
+    for (const purchase of data.items) {
+      const productSlug = productIdToProductSlug[purchase.product_id];
+      const created = new Date(purchase.purchased_at);
+
+      console.log(purchase.product_id, productSlug, purchase.status, created);
+
+      // try {
+      //   await db.insert(payments).values({
+      //     id: purchase.id,
+      //     user_id: userId,
+      //     store: purchase.store as Store,
+      //     storeId: purchase.store_purchase_identifier,
+      //     price: String(productPrice[productSlug]),
+      //     productId: productSlug,
+      //     created,
+      //     expires: new Date(created.getTime() + productExpireTimes[productSlug]),
+      //   });
+      // } catch (error) {
+      //   console.error("payment might already be stored", error);
+      // }
     }
-  }
+  } while (nextPage);
+
 
   return await getActivePayments(userId);
 }

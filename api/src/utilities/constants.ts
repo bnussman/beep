@@ -40,7 +40,8 @@ export const MAIL_PASSWORD = process.env.MAIL_PASSWORD;
 
 export const REVENUE_CAT_WEBHOOK_TOKEN = process.env.REVENUE_CAT_WEBHOOK_TOKEN;
 
-export const REVENUE_CAT_SECRET = process.env.REVENUE_CAT_SECRET;
+export const REVENUE_CAT_SECRET_V1 = process.env.REVENUE_CAT_SECRET_V1;
+export const REVENUE_CAT_SECRET_V2 = process.env.REVENUE_CAT_SECRET_V2;
 
 export const SENTRY_DSN = process.env.SENTRY_DSN;
 
