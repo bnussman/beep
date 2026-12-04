@@ -52,6 +52,8 @@ export async function syncUserPayments(userId: string) {
 
   let paymentCount = 0;
 
+  const errors = new Map<string, number>();
+
   for (const product of products) {
     for (const paymentItem of data.subscriber.non_subscriptions[product]) {
       const created = new Date(paymentItem.purchase_date);
@@ -70,12 +72,19 @@ export async function syncUserPayments(userId: string) {
           expires: new Date(created.getTime() + productExpireTimes[product]),
         });
       } catch (error) {
-        console.error("payment might already be stored", error);
+        // console.error("payment might already be stored", error);
+        errors.set(error.cause.code, (errors.get(error.cause.code) || 0) + 1);
       }
     }
   }
 
- Sentry.logger.info("Payments synced (v1)", { count: paymentCount, userId });
+  const errorsString = Array.from(errors.entries())
+    .map(([error, count]) => `${error}: ${count}`)
+    .join(", ");
+
+  console.log(errorsString)
+
+ Sentry.logger.info("Payments synced (v1)", { count: paymentCount, userId, errors: errorsString });
 
   return await getActivePayments(userId);
 }
