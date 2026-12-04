@@ -73,7 +73,8 @@ export async function syncUserPayments(userId: string) {
         });
       } catch (error) {
         // console.error("payment might already be stored", error);
-        errors.set(error.cause.code, (errors.get(error.cause.code) || 0) + 1);
+        const errorKey = (error as any)?.cause?.code ?? (error as Error).toString();
+        errors.set(errorKey, (errors.get(errorKey) || 0) + 1);
       }
     }
   }
@@ -84,7 +85,7 @@ export async function syncUserPayments(userId: string) {
 
   console.log(errorsString)
 
- Sentry.logger.info("Payments synced (v1)", { count: paymentCount, userId, errors: errorsString });
+  Sentry.logger.info("Payments synced (v1)", { count: paymentCount, userId, errors: errorsString });
 
   return await getActivePayments(userId);
 }
