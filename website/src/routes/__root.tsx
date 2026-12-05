@@ -5,8 +5,6 @@ import fontUrlBold from "@fontsource/poppins/700.css?url";
 import { ThemeProvider } from 'tanstack-theme-kit'
 import { queryClient } from "../utils/tanstack-query";
 import { Header } from "../components/Header";
-import { Footer } from "../components/Footer";
-import { Banners } from "../components/Banners";
 import { Toast } from "@heroui/react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
@@ -62,11 +60,7 @@ function RootDocument() {
           <QueryClientProvider client={queryClient}>
             <Header />
             <Toast.Provider />
-            <main className="flex flex-col gap-4 min-h-screen max-w-7xl mx-auto pb-4 pt-20 px-4">
-              <Banners />
-              <Outlet />
-            </main>
-            <Footer />
+            <Outlet />
           </QueryClientProvider>
         </ThemeProvider>
         <Scripts />
