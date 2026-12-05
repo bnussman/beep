@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { orpc } from "../../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { keepPreviousData } from "@tanstack/react-query";
-import { PaginationFooter } from "../../../../components/PaginationFooter";
-import { TableEmpty } from "../../../../components/TableEmpty";
-import { TableError } from "../../../../components/TableError";
-import { TableLoading } from "../../../../components/TableLoading";
-import { DeleteFeedbackDialog } from "../../../../components/DeleteFeedbackDialog";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableEmpty } from "@/components/TableEmpty";
+import { TableError } from "@/components/TableError";
+import { TableLoading } from "@/components/TableLoading";
+import { DeleteFeedbackDialog } from "@/components/DeleteFeedbackDialog";
 import { DateTime } from "luxon";
 import { Button, Table, Typography } from "@heroui/react";
 import { TrashIcon } from "@phosphor-icons/react";
-import { BasicUser } from "../../../../components/BasicUser";
+import { BasicUser } from "@/components/BasicUser";
 
 export const Route = createFileRoute("/(admin)/admin/feedback/")({
   component: Feedback,

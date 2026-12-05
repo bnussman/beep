@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { orpc } from "../../../../utils/orpc";
-import { BeepStatusChip } from "../../../../components/BeepStatusChip";
+import { orpc } from "@/utils/orpc";
+import { BeepStatusChip } from "@/components/BeepStatusChip";
 import { useQuery } from "@tanstack/react-query";
-import { BeepMenu } from "../../../../components/BeepMenu";
-import { DeleteBeepDialog } from "../../../../components/DeleteBeepDialog";
+import { BeepMenu } from "@/components/BeepMenu";
+import { DeleteBeepDialog } from "@/components/DeleteBeepDialog";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { keepPreviousData } from "@tanstack/react-query";
-import { PaginationFooter } from "../../../../components/PaginationFooter";
-import { TableError } from "../../../../components/TableError";
-import { TableLoading } from "../../../../components/TableLoading";
-import { TableEmpty } from "../../../../components/TableEmpty";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableError } from "@/components/TableError";
+import { TableLoading } from "@/components/TableLoading";
+import { TableEmpty } from "@/components/TableEmpty";
 import { DateTime, Interval } from "luxon";
 import { Table, Typography } from "@heroui/react";
-import { BasicUser } from "../../../../components/BasicUser";
+import { BasicUser } from "@/components/BasicUser";
 
 export const Route = createFileRoute("/(admin)/admin/beeps/")({
   component: Beeps,

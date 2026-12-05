@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { RouterInputs } from "../../../../../../api/src";
-import { orpc } from "../../../../utils/orpc";
+import { RouterInputs } from "@beep/api";
+import { orpc } from "@/utils/orpc";
 import { ORPCError } from "@orpc/client";
 import { useMutation } from "@tanstack/react-query";
-import { SendNotificationConfirmationDialog } from "../../../../components/SendNotificationConfirmationDialog";
+import { SendNotificationConfirmationDialog } from "@/components/SendNotificationConfirmationDialog";
 import { Controller, useForm } from "react-hook-form";
 import { createFileRoute } from "@tanstack/react-router";
 import {

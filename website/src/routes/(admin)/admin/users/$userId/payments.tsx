@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { orpc } from "../../../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { PaginationFooter } from "../../../../../components/PaginationFooter";
-import { TableLoading } from "../../../../../components/TableLoading";
-import { TableError } from "../../../../../components/TableError";
-import { TableEmpty } from "../../../../../components/TableEmpty";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableLoading } from "@/components/TableLoading";
+import { TableError } from "@/components/TableError";
+import { TableEmpty } from "@/components/TableEmpty";
 import { Table } from "@heroui/react";
 
 export const Route = createFileRoute("/(admin)/admin/users/$userId/payments")({

@@ -1,10 +1,10 @@
-import { Indicator } from "../../../../../components/Indicator";
+import { Indicator } from "@/components/Indicator";
 import { useParams, createFileRoute } from "@tanstack/react-router";
 import { Alert, Typography } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
-import { getFormattedRating, printStars } from "../../../../../utils/utils";
-import { orpc } from "../../../../../utils/orpc";
-import { Loading } from "../../../../../components/Loading";
+import { getFormattedRating, printStars } from "@/utils/utils";
+import { orpc } from "@/utils/orpc";
+import { Loading } from "@/components/Loading";
 
 export const Route = createFileRoute('/(admin)/admin/users/$userId/$')({
   component: Details,

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Alert, Button, FieldError, Input, Label, TextField } from "@heroui/react";
-import { Marker } from "../../../../../../components/Marker";
-import { Loading } from "../../../../../../components/Loading";
-import { Map } from "../../../../../../components/Map";
+import { Marker } from "@/components/Marker";
+import { Loading } from "@/components/Loading";
+import { Map } from "@/components/Map";
 import { useQuery } from "@tanstack/react-query";
 import { useMutation } from "@tanstack/react-query";
-import { orpc } from "../../../../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import type { MapLayerMouseEvent } from "react-map-gl/maplibre";
 
 export const Route = createFileRoute('/(admin)/admin/users/$userId/edit/location')({

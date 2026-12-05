@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { orpc } from "../../../../../utils/orpc";
-import { CarMenu } from "../../../../../components/CarMenu";
+import { orpc } from "@/utils/orpc";
+import { CarMenu } from "@/components/CarMenu";
 import { useQuery } from "@tanstack/react-query";
-import { DeleteCarDialog } from "../../../../../components/DeleteCarDialog";
+import { DeleteCarDialog } from "@/components/DeleteCarDialog";
 import { DateTime } from "luxon";
-import { Indicator } from "../../../../../components/Indicator";
+import { Indicator } from "@/components/Indicator";
 import { createFileRoute } from "@tanstack/react-router";
-import { PaginationFooter } from "../../../../../components/PaginationFooter";
-import { TableLoading } from "../../../../../components/TableLoading";
-import { TableEmpty } from "../../../../../components/TableEmpty";
-import { TableError } from "../../../../../components/TableError";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableLoading } from "@/components/TableLoading";
+import { TableEmpty } from "@/components/TableEmpty";
+import { TableError } from "@/components/TableError";
 import { keepPreviousData } from "@tanstack/react-query";
 import { Table } from "@heroui/react";
 

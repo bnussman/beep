@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { orpc } from "../../../../utils/orpc";
-import { useSubscription } from "../../../../utils/subscriptions";
-import { Loading } from "../../../../components/Loading";
-import { ClearQueueDialog } from "../../../../components/ClearQueueDialog";
-import { SendNotificationDialog } from "../../../../components/SendNotificationDialog";
-import { MigrateUserDialog } from "../../../../components/MigrateUserDialog";
-import { PhotoDialog } from "../../../../components/PhotoDialog";
-import { DeleteUserDialog } from "../../../../components/DeleteUserDialog";
+import { orpc } from "@/utils/orpc";
+import { useSubscription } from "@/utils/subscriptions";
+import { Loading } from "@/components/Loading";
+import { ClearQueueDialog } from "@/components/ClearQueueDialog";
+import { SendNotificationDialog } from "@/components/SendNotificationDialog";
+import { MigrateUserDialog } from "@/components/MigrateUserDialog";
+import { PhotoDialog } from "@/components/PhotoDialog";
+import { DeleteUserDialog } from "@/components/DeleteUserDialog";
 import { DateTime } from "luxon";
 import { useQuery } from "@tanstack/react-query";
 import { useMutation } from "@tanstack/react-query";
 import { useQueryClient } from "@tanstack/react-query";
 import { Alert, Avatar, Button, Tabs, toast, Typography } from "@heroui/react";
-import { LinkButton } from "../../../../components/LinkButton";
+import { LinkButton } from "@/components/LinkButton";
 import {
   Outlet,
   useLocation,

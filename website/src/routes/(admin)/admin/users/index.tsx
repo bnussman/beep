@@ -1,13 +1,13 @@
-import { orpc } from "../../../../utils/orpc";
-import { Link } from "../../../../components/Link";
+import { orpc } from "@/utils/orpc";
+import { Link } from "@/components/Link";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { keepPreviousData } from "@tanstack/react-query";
-import { PaginationFooter } from "../../../../components/PaginationFooter";
+import { PaginationFooter } from "@/components/PaginationFooter";
 import { useQuery } from "@tanstack/react-query";
 import { Avatar, Label, SearchField, Spinner, Table, Typography } from "@heroui/react";
-import { TableEmpty } from "../../../../components/TableEmpty";
-import { TableLoading } from "../../../../components/TableLoading";
-import { TableError } from "../../../../components/TableError";
+import { TableEmpty } from "@/components/TableEmpty";
+import { TableLoading } from "@/components/TableLoading";
+import { TableError } from "@/components/TableError";
 
 interface PaginationSearchParams {
   page: number;

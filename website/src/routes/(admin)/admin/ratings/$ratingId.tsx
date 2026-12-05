@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BasicUser } from "../../../../components/BasicUser";
-import { Loading } from "../../../../components/Loading";
-import { DeleteRatingDialog } from "../../../../components/DeleteRatingDialog";
-import { Link } from "../../../../components/Link";
+import { BasicUser } from "@/components/BasicUser";
+import { Loading } from "@/components/Loading";
+import { DeleteRatingDialog } from "@/components/DeleteRatingDialog";
+import { Link } from "@/components/Link";
 import { DateTime } from "luxon";
 import {
   useRouter,
   createFileRoute,
 } from "@tanstack/react-router";
 import { Alert, Button, Typography } from "@heroui/react";
-import { orpc } from "../../../../utils/orpc";
-import { printStars } from "../../../../utils/utils";
+import { orpc } from "@/utils/orpc";
+import { printStars } from "@/utils/utils";
 
 export const Route = createFileRoute("/(admin)/admin/ratings/$ratingId")({
   component: Rating,

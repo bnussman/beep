@@ -1,15 +1,15 @@
-import { useSubscription } from "../../../../../utils/subscriptions";
-import { orpc } from "../../../../../utils/orpc";
-import { BeepStatusChip } from "../../../../../components/BeepStatusChip";
+import { useSubscription } from "@/utils/subscriptions";
+import { orpc } from "@/utils/orpc";
+import { BeepStatusChip } from "@/components/BeepStatusChip";
 import { createFileRoute } from "@tanstack/react-router";
-import { TableLoading } from "../../../../../components/TableLoading";
-import { TableError } from "../../../../../components/TableError";
-import { TableEmpty } from "../../../../../components/TableEmpty";
+import { TableLoading } from "@/components/TableLoading";
+import { TableError } from "@/components/TableError";
+import { TableEmpty } from "@/components/TableEmpty";
 import { DateTime } from "luxon";
 import { useQuery } from "@tanstack/react-query";
 import { useQueryClient } from "@tanstack/react-query";
 import { Table } from "@heroui/react";
-import { BasicUser } from "../../../../../components/BasicUser";
+import { BasicUser } from "@/components/BasicUser";
 
 export const Route = createFileRoute("/(admin)/admin/users/$userId/queue")({
   component: QueueTable,

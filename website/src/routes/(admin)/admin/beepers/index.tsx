@@ -1,15 +1,15 @@
-import { useSubscription } from "../../../../utils/subscriptions";
-import { orpc } from "../../../../utils/orpc";
-import { BeepersMap } from "../../../../components/BeepersMap";
+import { useSubscription } from "@/utils/subscriptions";
+import { orpc } from "@/utils/orpc";
+import { BeepersMap } from "@/components/BeepersMap";
 import { createFileRoute } from "@tanstack/react-router";
-import { TableEmpty } from "../../../../components/TableEmpty";
-import { TableError } from "../../../../components/TableError";
-import { TableLoading } from "../../../../components/TableLoading";
+import { TableEmpty } from "@/components/TableEmpty";
+import { TableError } from "@/components/TableError";
+import { TableLoading } from "@/components/TableLoading";
 import { useQuery } from "@tanstack/react-query";
 import { useQueryClient } from "@tanstack/react-query";
-import { getFormattedRating, printStars } from "../../../../utils/utils";
+import { getFormattedRating, printStars } from "@/utils/utils";
 import { Table, Typography, Chip, Avatar, Tooltip } from "@heroui/react";
-import { Link } from "../../../../components/Link";
+import { Link } from "@/components/Link";
 
 export const Route = createFileRoute("/(admin)/admin/beepers/")({
   component: Beepers,

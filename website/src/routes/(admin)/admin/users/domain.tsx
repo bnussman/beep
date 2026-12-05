@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Typography } from "@heroui/react";
 import { Table } from "@heroui/react";
-import { TableLoading } from "../../../../components/TableLoading";
-import { TableError } from "../../../../components/TableError";
+import { TableLoading } from "@/components/TableLoading";
+import { TableError } from "@/components/TableError";
 import { useQuery } from "@tanstack/react-query";
-import { orpc } from "../../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 
 export const Route = createFileRoute("/(admin)/admin/users/domain")({
   component: UsersByDomain,

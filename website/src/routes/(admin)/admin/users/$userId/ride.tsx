@@ -1,14 +1,14 @@
-import { useSubscription } from "../../../../../utils/subscriptions";
-import { orpc } from "../../../../../utils/orpc";
-import { decodePolyline } from "../../../../../utils/utils";
-import { BeepStatusChip } from "../../../../../components/BeepStatusChip";
-import { Map } from "../../../../../components/Map";
+import { useSubscription } from "@/utils/subscriptions";
+import { orpc } from "@/utils/orpc";
+import { decodePolyline } from "@/utils/utils";
+import { BeepStatusChip } from "@/components/BeepStatusChip";
+import { Map } from "@/components/Map";
 import { createFileRoute, useParams } from "@tanstack/react-router";
-import { Loading } from "../../../../../components/Loading";
+import { Loading } from "@/components/Loading";
 import { keepPreviousData, skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Marker as BeeperMarker } from "../../../../../components/Marker";
+import { Marker as BeeperMarker } from "@/components/Marker";
 import { Layer, Marker, Source } from "react-map-gl/maplibre";
-import { BasicUser } from "../../../../../components/BasicUser";
+import { BasicUser } from "@/components/BasicUser";
 import { DateTime } from "luxon";
 import { Alert, Tooltip, Typography } from "@heroui/react";
 

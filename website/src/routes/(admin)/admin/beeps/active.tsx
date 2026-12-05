@@ -1,15 +1,15 @@
-import { orpc } from "../../../../utils/orpc";
-import { BeepStatusChip } from "../../../../components/BeepStatusChip";
+import { orpc } from "@/utils/orpc";
+import { BeepStatusChip } from "@/components/BeepStatusChip";
 import { useNavigate, createFileRoute } from "@tanstack/react-router";
-import { PaginationFooter } from "../../../../components/PaginationFooter";
-import { TableLoading } from "../../../../components/TableLoading";
-import { TableEmpty } from "../../../../components/TableEmpty";
-import { TableError } from "../../../../components/TableError";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableLoading } from "@/components/TableLoading";
+import { TableEmpty } from "@/components/TableEmpty";
+import { TableError } from "@/components/TableError";
 import { DateTime } from "luxon";
 import { useQuery } from "@tanstack/react-query";
-import { BeepMenu } from "../../../../components/BeepMenu";
+import { BeepMenu } from "@/components/BeepMenu";
 import { Chip, Table, Typography } from "@heroui/react";
-import { BasicUser } from "../../../../components/BasicUser";
+import { BasicUser } from "@/components/BasicUser";
 
 export const Route = createFileRoute("/(admin)/admin/beeps/active")({
   component: ActiveBeeps,

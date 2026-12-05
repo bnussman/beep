@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, createFileRoute } from "@tanstack/react-router";
-import { PaginationFooter } from "../../../../components/PaginationFooter";
-import { TableLoading } from "../../../../components/TableLoading";
-import { TableError } from "../../../../components/TableError";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableLoading } from "@/components/TableLoading";
+import { TableError } from "@/components/TableError";
 import { keepPreviousData } from "@tanstack/react-query";
 import { Table } from "@heroui/react";
-import { orpc } from "../../../../utils/orpc";
-import { BasicUser } from "../../../../components/BasicUser";
+import { orpc } from "@/utils/orpc";
+import { BasicUser } from "@/components/BasicUser";
 
 export const Route = createFileRoute('/(admin)/admin/leaderboards/rides')({
   component: Rides,

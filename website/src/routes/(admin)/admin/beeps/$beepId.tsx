@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { orpc } from "../../../../utils/orpc";
-import { decodePolyline } from "../../../../utils/utils";
-import { BasicUser } from "../../../../components/BasicUser";
-import { BeepStatusChip } from "../../../../components/BeepStatusChip";
-import { Loading } from "../../../../components/Loading";
-import { Map } from "../../../../components/Map";
-import { Marker as BeeperMarker } from "../../../../components/Marker";
-import { DeleteBeepDialog } from "../../../../components/DeleteBeepDialog";
+import { orpc } from "@/utils/orpc";
+import { decodePolyline } from "@/utils/utils";
+import { BasicUser } from "@/components/BasicUser";
+import { BeepStatusChip } from "@/components/BeepStatusChip";
+import { Loading } from "@/components/Loading";
+import { Map } from "@/components/Map";
+import { Marker as BeeperMarker } from "@/components/Marker";
+import { DeleteBeepDialog } from "@/components/DeleteBeepDialog";
 import { DateTime, Interval } from "luxon";
 import { keepPreviousData, skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Layer, Marker, Source } from "react-map-gl/maplibre";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { Alert, Button, Card, Tooltip, Typography } from "@heroui/react";
-import { useSubscription } from "../../../../utils/subscriptions";
+import { useSubscription } from "@/utils/subscriptions";
 
 export const Route = createFileRoute("/(admin)/admin/beeps/$beepId")({
   component: Beep,

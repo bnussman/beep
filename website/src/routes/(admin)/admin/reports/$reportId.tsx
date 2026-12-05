@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { RouterInputs } from "../../../../../../api/src";
-import { orpc } from "../../../../utils/orpc";
-import { Link } from "../../../../components/Link";
+import { RouterInputs } from "@beep/api";
+import { orpc } from "@/utils/orpc";
+import { Link } from "@/components/Link";
 import { useQuery } from "@tanstack/react-query";
 import { useMutation } from "@tanstack/react-query";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loading } from "../../../../components/Loading";
-import { DeleteReportDialog } from "../../../../components/DeleteReportDialog";
+import { Loading } from "@/components/Loading";
+import { DeleteReportDialog } from "@/components/DeleteReportDialog";
 import { useRouter, createFileRoute } from "@tanstack/react-router";
 import { Controller, useForm } from "react-hook-form";
 import {

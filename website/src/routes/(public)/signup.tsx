@@ -2,17 +2,17 @@ import { useMemo } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { useQueryClient } from "@tanstack/react-query";
-import { orpc } from "../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { ORPCError } from "@orpc/client";
 import { EnvelopeIcon, PhoneIcon, UserIcon } from "@phosphor-icons/react";
+import { Alert, Avatar, Button, Description, FieldError, Form, Input, InputGroup, Label, TextField, Typography } from "@heroui/react";
+import { RouterInputs } from "@beep/api";
+import { PasswordInput } from "@/components/PasswordInput";
 import {
   Link as RouterLink,
   createFileRoute,
   useNavigate,
 } from "@tanstack/react-router";
-import { Alert, Avatar, Button, Description, FieldError, Form, Input, InputGroup, Label, TextField, Typography } from "@heroui/react";
-import { RouterInputs } from "../../../../api/src";
-import { PasswordInput } from "../../components/PasswordInput";
 
 export const Route = createFileRoute("/(public)/signup")({
   component: SignUp,

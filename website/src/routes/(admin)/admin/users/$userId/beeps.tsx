@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { orpc } from "../../../../../utils/orpc";
-import { BeepStatusChip } from "../../../../../components/BeepStatusChip";
+import { orpc } from "@/utils/orpc";
+import { BeepStatusChip } from "@/components/BeepStatusChip";
 import { DateTime, Duration } from "luxon";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { BeepMenu } from "../../../../../components/BeepMenu";
+import { BeepMenu } from "@/components/BeepMenu";
 import { createFileRoute } from "@tanstack/react-router";
-import { PaginationFooter } from "../../../../../components/PaginationFooter";
-import { TableLoading } from "../../../../../components/TableLoading";
-import { TableError } from "../../../../../components/TableError";
-import { TableEmpty } from "../../../../../components/TableEmpty";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableLoading } from "@/components/TableLoading";
+import { TableError } from "@/components/TableError";
+import { TableEmpty } from "@/components/TableEmpty";
 import { Table } from "@heroui/react";
-import { BasicUser } from "../../../../../components/BasicUser";
+import { BasicUser } from "@/components/BasicUser";
 
 export const Route = createFileRoute("/(admin)/admin/users/$userId/beeps")({
   component: BeepsTable,

@@ -1,4 +1,4 @@
-import { RouterInputs } from "../../../../../api/src";
+import { RouterInputs } from "@beep/api";
 import { orpc } from "../../../utils/orpc";
 import { ORPCError } from "@orpc/client";
 import { useQuery } from "@tanstack/react-query";

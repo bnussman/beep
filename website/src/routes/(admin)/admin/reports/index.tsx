@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Indicator } from "../../../../components/Indicator";
+import { Indicator } from "@/components/Indicator";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { PaginationFooter } from "../../../../components/PaginationFooter";
-import { TableEmpty } from "../../../../components/TableEmpty";
-import { TableError } from "../../../../components/TableError";
-import { TableLoading } from "../../../../components/TableLoading";
-import { ReportMenu } from "../../../../components/ReportMenu";
-import { DeleteReportDialog } from "../../../../components/DeleteReportDialog";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableEmpty } from "@/components/TableEmpty";
+import { TableError } from "@/components/TableError";
+import { TableLoading } from "@/components/TableLoading";
+import { ReportMenu } from "@/components/ReportMenu";
+import { DeleteReportDialog } from "@/components/DeleteReportDialog";
 import { keepPreviousData } from "@tanstack/react-query";
 import { DateTime } from "luxon";
 import { Table } from "@heroui/react";
 import { Typography } from "@heroui/react";
-import { orpc } from "../../../../utils/orpc";
-import { BasicUser } from "../../../../components/BasicUser";
+import { orpc } from "@/utils/orpc";
+import { BasicUser } from "@/components/BasicUser";
 
 export const Route = createFileRoute('/(admin)/admin/reports/')({
   component: Reports,

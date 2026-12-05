@@ -1,4 +1,4 @@
-import { orpc } from "../../../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
 import { Alert, Spinner, Tabs, Typography } from "@heroui/react";

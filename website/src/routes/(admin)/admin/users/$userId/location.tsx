@@ -1,10 +1,10 @@
-import { Marker } from "../../../../../components/Marker";
-import { Map } from "../../../../../components/Map";
+import { Marker } from "@/components/Marker";
+import { Map } from "@/components/Map";
 import { createFileRoute } from "@tanstack/react-router";
-import { Loading } from "../../../../../components/Loading";
+import { Loading } from "@/components/Loading";
 import { Alert } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
-import { orpc } from "../../../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 
 export const Route = createFileRoute('/(admin)/admin/users/$userId/location')({
   component: LocationView,
