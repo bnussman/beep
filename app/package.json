@@ -65,7 +65,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@expo/dom-webview": "~58.0.2",
-    "@expo/metro-runtime": "~58.0.17",
+    "@expo/metro-runtime": "~58.0.18",
     "@sentry/cli": "3.8.2",
     "@types/luxon": "^3.7.6",
     "@types/react": "19.3.0",
