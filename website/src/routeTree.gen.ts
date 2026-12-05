@@ -9,21 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as DownloadRouteImport } from './routes/download'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as AccountDeleteRouteImport } from './routes/account/delete'
+import { Route as PublicRouteRouteImport } from './routes/_public/route'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as PublicIndexRouteImport } from './routes/_public/index'
+import { Route as PublicDownloadRouteImport } from './routes/_public/download'
+import { Route as PublicLoginRouteImport } from './routes/_public/login'
+import { Route as PublicPrivacyRouteImport } from './routes/_public/privacy'
+import { Route as PublicSignupRouteImport } from './routes/_public/signup'
+import { Route as PublicTermsRouteImport } from './routes/_public/terms'
 import { Route as AdminHealthRouteImport } from './routes/admin/health'
 import { Route as AdminLeaderboardsRouteImport } from './routes/admin/leaderboards'
 import { Route as AdminPaymentsRouteImport } from './routes/admin/payments'
 import { Route as AdminRedisRouteImport } from './routes/admin/redis'
-import { Route as PasswordChangeRouteImport } from './routes/password/change'
-import { Route as PasswordForgotRouteImport } from './routes/password/forgot'
-import { Route as ProfileEditRouteImport } from './routes/profile.edit'
-import { Route as AccountVerifyIdRouteImport } from './routes/account/verify.$id'
+import { Route as PublicAccountDeleteRouteImport } from './routes/_public/account/delete'
+import { Route as PublicPasswordChangeRouteImport } from './routes/_public/password/change'
+import { Route as PublicPasswordForgotRouteImport } from './routes/_public/password/forgot'
+import { Route as PublicProfileEditRouteImport } from './routes/_public/profile/edit'
 import { Route as AdminBeepersIndexRouteImport } from './routes/admin/beepers/index'
 import { Route as AdminBeepsIndexRouteImport } from './routes/admin/beeps/index'
 import { Route as AdminBeepsBeepIdRouteImport } from './routes/admin/beeps/$beepId'
@@ -40,7 +41,8 @@ import { Route as AdminReportsReportIdRouteImport } from './routes/admin/reports
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users/$userId'
 import { Route as AdminUsersDomainRouteImport } from './routes/admin/users/domain'
-import { Route as PasswordResetIdRouteImport } from './routes/password/reset.$id'
+import { Route as PublicAccountVerifyIdRouteImport } from './routes/_public/account/verify.$id'
+import { Route as PublicPasswordResetIdRouteImport } from './routes/_public/password/reset.$id'
 import { Route as AdminUsersUserIdSplatRouteImport } from './routes/admin/users/$userId/$'
 import { Route as AdminUsersUserIdBeepsRouteImport } from './routes/admin/users/$userId/beeps'
 import { Route as AdminUsersUserIdCarsRouteImport } from './routes/admin/users/$userId/cars'
@@ -54,110 +56,114 @@ import { Route as AdminUsersUserIdRideRouteImport } from './routes/admin/users/$
 import { Route as AdminUsersUserIdEditSplatRouteImport } from './routes/admin/users/$userId/edit/$'
 import { Route as AdminUsersUserIdEditLocationRouteImport } from './routes/admin/users/$userId/edit/location'
 
-const IndexRoute = IndexRouteImport.update({
+const PublicRouteRoute = PublicRouteRouteImport.update({
+  id: '/_public',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
-const DownloadRoute = DownloadRouteImport.update({
+const PublicDownloadRoute = PublicDownloadRouteImport.update({
   id: '/download',
   path: '/download',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
-const LoginRoute = LoginRouteImport.update({
+const PublicLoginRoute = PublicLoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
-const PrivacyRoute = PrivacyRouteImport.update({
+const PublicPrivacyRoute = PublicPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
-const SignupRoute = SignupRouteImport.update({
+const PublicSignupRoute = PublicSignupRouteImport.update({
   id: '/signup',
   path: '/signup',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
-const TermsRoute = TermsRouteImport.update({
+const PublicTermsRoute = PublicTermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountDeleteRoute = AccountDeleteRouteImport.update({
-  id: '/account/delete',
-  path: '/account/delete',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
 const AdminHealthRoute = AdminHealthRouteImport.update({
-  id: '/admin/health',
-  path: '/admin/health',
-  getParentRoute: () => rootRouteImport,
+  id: '/health',
+  path: '/health',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminLeaderboardsRoute = AdminLeaderboardsRouteImport.update({
-  id: '/admin/leaderboards',
-  path: '/admin/leaderboards',
-  getParentRoute: () => rootRouteImport,
+  id: '/leaderboards',
+  path: '/leaderboards',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
-  id: '/admin/payments',
-  path: '/admin/payments',
-  getParentRoute: () => rootRouteImport,
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminRedisRoute = AdminRedisRouteImport.update({
-  id: '/admin/redis',
-  path: '/admin/redis',
-  getParentRoute: () => rootRouteImport,
+  id: '/redis',
+  path: '/redis',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
-const PasswordChangeRoute = PasswordChangeRouteImport.update({
+const PublicAccountDeleteRoute = PublicAccountDeleteRouteImport.update({
+  id: '/account/delete',
+  path: '/account/delete',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicPasswordChangeRoute = PublicPasswordChangeRouteImport.update({
   id: '/password/change',
   path: '/password/change',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
-const PasswordForgotRoute = PasswordForgotRouteImport.update({
+const PublicPasswordForgotRoute = PublicPasswordForgotRouteImport.update({
   id: '/password/forgot',
   path: '/password/forgot',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
-const ProfileEditRoute = ProfileEditRouteImport.update({
+const PublicProfileEditRoute = PublicProfileEditRouteImport.update({
   id: '/profile/edit',
   path: '/profile/edit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountVerifyIdRoute = AccountVerifyIdRouteImport.update({
-  id: '/account/verify/$id',
-  path: '/account/verify/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
 const AdminBeepersIndexRoute = AdminBeepersIndexRouteImport.update({
-  id: '/admin/beepers/',
-  path: '/admin/beepers/',
-  getParentRoute: () => rootRouteImport,
+  id: '/beepers/',
+  path: '/beepers/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminBeepsIndexRoute = AdminBeepsIndexRouteImport.update({
-  id: '/admin/beeps/',
-  path: '/admin/beeps/',
-  getParentRoute: () => rootRouteImport,
+  id: '/beeps/',
+  path: '/beeps/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminBeepsBeepIdRoute = AdminBeepsBeepIdRouteImport.update({
-  id: '/admin/beeps/$beepId',
-  path: '/admin/beeps/$beepId',
-  getParentRoute: () => rootRouteImport,
+  id: '/beeps/$beepId',
+  path: '/beeps/$beepId',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminBeepsActiveRoute = AdminBeepsActiveRouteImport.update({
-  id: '/admin/beeps/active',
-  path: '/admin/beeps/active',
-  getParentRoute: () => rootRouteImport,
+  id: '/beeps/active',
+  path: '/beeps/active',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminCarsIndexRoute = AdminCarsIndexRouteImport.update({
-  id: '/admin/cars/',
-  path: '/admin/cars/',
-  getParentRoute: () => rootRouteImport,
+  id: '/cars/',
+  path: '/cars/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminFeedbackIndexRoute = AdminFeedbackIndexRouteImport.update({
-  id: '/admin/feedback/',
-  path: '/admin/feedback/',
-  getParentRoute: () => rootRouteImport,
+  id: '/feedback/',
+  path: '/feedback/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminLeaderboardsSplatRoute = AdminLeaderboardsSplatRouteImport.update({
   id: '/$',
@@ -170,49 +176,54 @@ const AdminLeaderboardsRidesRoute = AdminLeaderboardsRidesRouteImport.update({
   getParentRoute: () => AdminLeaderboardsRoute,
 } as any)
 const AdminNotificationsIndexRoute = AdminNotificationsIndexRouteImport.update({
-  id: '/admin/notifications/',
-  path: '/admin/notifications/',
-  getParentRoute: () => rootRouteImport,
+  id: '/notifications/',
+  path: '/notifications/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminRatingsIndexRoute = AdminRatingsIndexRouteImport.update({
-  id: '/admin/ratings/',
-  path: '/admin/ratings/',
-  getParentRoute: () => rootRouteImport,
+  id: '/ratings/',
+  path: '/ratings/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminRatingsRatingIdRoute = AdminRatingsRatingIdRouteImport.update({
-  id: '/admin/ratings/$ratingId',
-  path: '/admin/ratings/$ratingId',
-  getParentRoute: () => rootRouteImport,
+  id: '/ratings/$ratingId',
+  path: '/ratings/$ratingId',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminReportsIndexRoute = AdminReportsIndexRouteImport.update({
-  id: '/admin/reports/',
-  path: '/admin/reports/',
-  getParentRoute: () => rootRouteImport,
+  id: '/reports/',
+  path: '/reports/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminReportsReportIdRoute = AdminReportsReportIdRouteImport.update({
-  id: '/admin/reports/$reportId',
-  path: '/admin/reports/$reportId',
-  getParentRoute: () => rootRouteImport,
+  id: '/reports/$reportId',
+  path: '/reports/$reportId',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
-  id: '/admin/users/',
-  path: '/admin/users/',
-  getParentRoute: () => rootRouteImport,
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
-  id: '/admin/users/$userId',
-  path: '/admin/users/$userId',
-  getParentRoute: () => rootRouteImport,
+  id: '/users/$userId',
+  path: '/users/$userId',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminUsersDomainRoute = AdminUsersDomainRouteImport.update({
-  id: '/admin/users/domain',
-  path: '/admin/users/domain',
-  getParentRoute: () => rootRouteImport,
+  id: '/users/domain',
+  path: '/users/domain',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
-const PasswordResetIdRoute = PasswordResetIdRouteImport.update({
+const PublicAccountVerifyIdRoute = PublicAccountVerifyIdRouteImport.update({
+  id: '/account/verify/$id',
+  path: '/account/verify/$id',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicPasswordResetIdRoute = PublicPasswordResetIdRouteImport.update({
   id: '/password/reset/$id',
   path: '/password/reset/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
 } as any)
 const AdminUsersUserIdSplatRoute = AdminUsersUserIdSplatRouteImport.update({
   id: '/$',
@@ -280,21 +291,21 @@ const AdminUsersUserIdEditLocationRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/download': typeof DownloadRoute
-  '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
-  '/signup': typeof SignupRoute
-  '/terms': typeof TermsRoute
-  '/account/delete': typeof AccountDeleteRoute
+  '/': typeof PublicIndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/download': typeof PublicDownloadRoute
+  '/login': typeof PublicLoginRoute
+  '/privacy': typeof PublicPrivacyRoute
+  '/signup': typeof PublicSignupRoute
+  '/terms': typeof PublicTermsRoute
   '/admin/health': typeof AdminHealthRoute
   '/admin/leaderboards': typeof AdminLeaderboardsRouteWithChildren
   '/admin/payments': typeof AdminPaymentsRoute
   '/admin/redis': typeof AdminRedisRoute
-  '/password/change': typeof PasswordChangeRoute
-  '/password/forgot': typeof PasswordForgotRoute
-  '/profile/edit': typeof ProfileEditRoute
-  '/account/verify/$id': typeof AccountVerifyIdRoute
+  '/account/delete': typeof PublicAccountDeleteRoute
+  '/password/change': typeof PublicPasswordChangeRoute
+  '/password/forgot': typeof PublicPasswordForgotRoute
+  '/profile/edit': typeof PublicProfileEditRoute
   '/admin/beeps/$beepId': typeof AdminBeepsBeepIdRoute
   '/admin/beeps/active': typeof AdminBeepsActiveRoute
   '/admin/leaderboards/$': typeof AdminLeaderboardsSplatRoute
@@ -303,7 +314,6 @@ export interface FileRoutesByFullPath {
   '/admin/reports/$reportId': typeof AdminReportsReportIdRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRouteWithChildren
   '/admin/users/domain': typeof AdminUsersDomainRoute
-  '/password/reset/$id': typeof PasswordResetIdRoute
   '/admin/beepers/': typeof AdminBeepersIndexRoute
   '/admin/beeps/': typeof AdminBeepsIndexRoute
   '/admin/cars/': typeof AdminCarsIndexRoute
@@ -312,6 +322,8 @@ export interface FileRoutesByFullPath {
   '/admin/ratings/': typeof AdminRatingsIndexRoute
   '/admin/reports/': typeof AdminReportsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
+  '/account/verify/$id': typeof PublicAccountVerifyIdRoute
+  '/password/reset/$id': typeof PublicPasswordResetIdRoute
   '/admin/users/$userId/$': typeof AdminUsersUserIdSplatRoute
   '/admin/users/$userId/beeps': typeof AdminUsersUserIdBeepsRoute
   '/admin/users/$userId/cars': typeof AdminUsersUserIdCarsRoute
@@ -326,21 +338,21 @@ export interface FileRoutesByFullPath {
   '/admin/users/$userId/edit/location': typeof AdminUsersUserIdEditLocationRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/download': typeof DownloadRoute
-  '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
-  '/signup': typeof SignupRoute
-  '/terms': typeof TermsRoute
-  '/account/delete': typeof AccountDeleteRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/download': typeof PublicDownloadRoute
+  '/login': typeof PublicLoginRoute
+  '/privacy': typeof PublicPrivacyRoute
+  '/signup': typeof PublicSignupRoute
+  '/terms': typeof PublicTermsRoute
   '/admin/health': typeof AdminHealthRoute
   '/admin/leaderboards': typeof AdminLeaderboardsRouteWithChildren
   '/admin/payments': typeof AdminPaymentsRoute
   '/admin/redis': typeof AdminRedisRoute
-  '/password/change': typeof PasswordChangeRoute
-  '/password/forgot': typeof PasswordForgotRoute
-  '/profile/edit': typeof ProfileEditRoute
-  '/account/verify/$id': typeof AccountVerifyIdRoute
+  '/': typeof PublicIndexRoute
+  '/account/delete': typeof PublicAccountDeleteRoute
+  '/password/change': typeof PublicPasswordChangeRoute
+  '/password/forgot': typeof PublicPasswordForgotRoute
+  '/profile/edit': typeof PublicProfileEditRoute
   '/admin/beeps/$beepId': typeof AdminBeepsBeepIdRoute
   '/admin/beeps/active': typeof AdminBeepsActiveRoute
   '/admin/leaderboards/$': typeof AdminLeaderboardsSplatRoute
@@ -349,7 +361,6 @@ export interface FileRoutesByTo {
   '/admin/reports/$reportId': typeof AdminReportsReportIdRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRouteWithChildren
   '/admin/users/domain': typeof AdminUsersDomainRoute
-  '/password/reset/$id': typeof PasswordResetIdRoute
   '/admin/beepers': typeof AdminBeepersIndexRoute
   '/admin/beeps': typeof AdminBeepsIndexRoute
   '/admin/cars': typeof AdminCarsIndexRoute
@@ -358,6 +369,8 @@ export interface FileRoutesByTo {
   '/admin/ratings': typeof AdminRatingsIndexRoute
   '/admin/reports': typeof AdminReportsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
+  '/account/verify/$id': typeof PublicAccountVerifyIdRoute
+  '/password/reset/$id': typeof PublicPasswordResetIdRoute
   '/admin/users/$userId/$': typeof AdminUsersUserIdSplatRoute
   '/admin/users/$userId/beeps': typeof AdminUsersUserIdBeepsRoute
   '/admin/users/$userId/cars': typeof AdminUsersUserIdCarsRoute
@@ -373,21 +386,22 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/download': typeof DownloadRoute
-  '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
-  '/signup': typeof SignupRoute
-  '/terms': typeof TermsRoute
-  '/account/delete': typeof AccountDeleteRoute
+  '/_public': typeof PublicRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/_public/download': typeof PublicDownloadRoute
+  '/_public/login': typeof PublicLoginRoute
+  '/_public/privacy': typeof PublicPrivacyRoute
+  '/_public/signup': typeof PublicSignupRoute
+  '/_public/terms': typeof PublicTermsRoute
   '/admin/health': typeof AdminHealthRoute
   '/admin/leaderboards': typeof AdminLeaderboardsRouteWithChildren
   '/admin/payments': typeof AdminPaymentsRoute
   '/admin/redis': typeof AdminRedisRoute
-  '/password/change': typeof PasswordChangeRoute
-  '/password/forgot': typeof PasswordForgotRoute
-  '/profile/edit': typeof ProfileEditRoute
-  '/account/verify/$id': typeof AccountVerifyIdRoute
+  '/_public/': typeof PublicIndexRoute
+  '/_public/account/delete': typeof PublicAccountDeleteRoute
+  '/_public/password/change': typeof PublicPasswordChangeRoute
+  '/_public/password/forgot': typeof PublicPasswordForgotRoute
+  '/_public/profile/edit': typeof PublicProfileEditRoute
   '/admin/beeps/$beepId': typeof AdminBeepsBeepIdRoute
   '/admin/beeps/active': typeof AdminBeepsActiveRoute
   '/admin/leaderboards/$': typeof AdminLeaderboardsSplatRoute
@@ -396,7 +410,6 @@ export interface FileRoutesById {
   '/admin/reports/$reportId': typeof AdminReportsReportIdRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRouteWithChildren
   '/admin/users/domain': typeof AdminUsersDomainRoute
-  '/password/reset/$id': typeof PasswordResetIdRoute
   '/admin/beepers/': typeof AdminBeepersIndexRoute
   '/admin/beeps/': typeof AdminBeepsIndexRoute
   '/admin/cars/': typeof AdminCarsIndexRoute
@@ -405,6 +418,8 @@ export interface FileRoutesById {
   '/admin/ratings/': typeof AdminRatingsIndexRoute
   '/admin/reports/': typeof AdminReportsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
+  '/_public/account/verify/$id': typeof PublicAccountVerifyIdRoute
+  '/_public/password/reset/$id': typeof PublicPasswordResetIdRoute
   '/admin/users/$userId/$': typeof AdminUsersUserIdSplatRoute
   '/admin/users/$userId/beeps': typeof AdminUsersUserIdBeepsRoute
   '/admin/users/$userId/cars': typeof AdminUsersUserIdCarsRoute
@@ -422,20 +437,20 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/download'
     | '/login'
     | '/privacy'
     | '/signup'
     | '/terms'
-    | '/account/delete'
     | '/admin/health'
     | '/admin/leaderboards'
     | '/admin/payments'
     | '/admin/redis'
+    | '/account/delete'
     | '/password/change'
     | '/password/forgot'
     | '/profile/edit'
-    | '/account/verify/$id'
     | '/admin/beeps/$beepId'
     | '/admin/beeps/active'
     | '/admin/leaderboards/$'
@@ -444,7 +459,6 @@ export interface FileRouteTypes {
     | '/admin/reports/$reportId'
     | '/admin/users/$userId'
     | '/admin/users/domain'
-    | '/password/reset/$id'
     | '/admin/beepers/'
     | '/admin/beeps/'
     | '/admin/cars/'
@@ -453,6 +467,8 @@ export interface FileRouteTypes {
     | '/admin/ratings/'
     | '/admin/reports/'
     | '/admin/users/'
+    | '/account/verify/$id'
+    | '/password/reset/$id'
     | '/admin/users/$userId/$'
     | '/admin/users/$userId/beeps'
     | '/admin/users/$userId/cars'
@@ -467,21 +483,21 @@ export interface FileRouteTypes {
     | '/admin/users/$userId/edit/location'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/admin'
     | '/download'
     | '/login'
     | '/privacy'
     | '/signup'
     | '/terms'
-    | '/account/delete'
     | '/admin/health'
     | '/admin/leaderboards'
     | '/admin/payments'
     | '/admin/redis'
+    | '/'
+    | '/account/delete'
     | '/password/change'
     | '/password/forgot'
     | '/profile/edit'
-    | '/account/verify/$id'
     | '/admin/beeps/$beepId'
     | '/admin/beeps/active'
     | '/admin/leaderboards/$'
@@ -490,7 +506,6 @@ export interface FileRouteTypes {
     | '/admin/reports/$reportId'
     | '/admin/users/$userId'
     | '/admin/users/domain'
-    | '/password/reset/$id'
     | '/admin/beepers'
     | '/admin/beeps'
     | '/admin/cars'
@@ -499,6 +514,8 @@ export interface FileRouteTypes {
     | '/admin/ratings'
     | '/admin/reports'
     | '/admin/users'
+    | '/account/verify/$id'
+    | '/password/reset/$id'
     | '/admin/users/$userId/$'
     | '/admin/users/$userId/beeps'
     | '/admin/users/$userId/cars'
@@ -513,21 +530,22 @@ export interface FileRouteTypes {
     | '/admin/users/$userId/edit/location'
   id:
     | '__root__'
-    | '/'
-    | '/download'
-    | '/login'
-    | '/privacy'
-    | '/signup'
-    | '/terms'
-    | '/account/delete'
+    | '/_public'
+    | '/admin'
+    | '/_public/download'
+    | '/_public/login'
+    | '/_public/privacy'
+    | '/_public/signup'
+    | '/_public/terms'
     | '/admin/health'
     | '/admin/leaderboards'
     | '/admin/payments'
     | '/admin/redis'
-    | '/password/change'
-    | '/password/forgot'
-    | '/profile/edit'
-    | '/account/verify/$id'
+    | '/_public/'
+    | '/_public/account/delete'
+    | '/_public/password/change'
+    | '/_public/password/forgot'
+    | '/_public/profile/edit'
     | '/admin/beeps/$beepId'
     | '/admin/beeps/active'
     | '/admin/leaderboards/$'
@@ -536,7 +554,6 @@ export interface FileRouteTypes {
     | '/admin/reports/$reportId'
     | '/admin/users/$userId'
     | '/admin/users/domain'
-    | '/password/reset/$id'
     | '/admin/beepers/'
     | '/admin/beeps/'
     | '/admin/cars/'
@@ -545,6 +562,8 @@ export interface FileRouteTypes {
     | '/admin/ratings/'
     | '/admin/reports/'
     | '/admin/users/'
+    | '/_public/account/verify/$id'
+    | '/_public/password/reset/$id'
     | '/admin/users/$userId/$'
     | '/admin/users/$userId/beeps'
     | '/admin/users/$userId/cars'
@@ -560,186 +579,165 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  DownloadRoute: typeof DownloadRoute
-  LoginRoute: typeof LoginRoute
-  PrivacyRoute: typeof PrivacyRoute
-  SignupRoute: typeof SignupRoute
-  TermsRoute: typeof TermsRoute
-  AccountDeleteRoute: typeof AccountDeleteRoute
-  AdminHealthRoute: typeof AdminHealthRoute
-  AdminLeaderboardsRoute: typeof AdminLeaderboardsRouteWithChildren
-  AdminPaymentsRoute: typeof AdminPaymentsRoute
-  AdminRedisRoute: typeof AdminRedisRoute
-  PasswordChangeRoute: typeof PasswordChangeRoute
-  PasswordForgotRoute: typeof PasswordForgotRoute
-  ProfileEditRoute: typeof ProfileEditRoute
-  AccountVerifyIdRoute: typeof AccountVerifyIdRoute
-  AdminBeepsBeepIdRoute: typeof AdminBeepsBeepIdRoute
-  AdminBeepsActiveRoute: typeof AdminBeepsActiveRoute
-  AdminRatingsRatingIdRoute: typeof AdminRatingsRatingIdRoute
-  AdminReportsReportIdRoute: typeof AdminReportsReportIdRoute
-  AdminUsersUserIdRoute: typeof AdminUsersUserIdRouteWithChildren
-  AdminUsersDomainRoute: typeof AdminUsersDomainRoute
-  PasswordResetIdRoute: typeof PasswordResetIdRoute
-  AdminBeepersIndexRoute: typeof AdminBeepersIndexRoute
-  AdminBeepsIndexRoute: typeof AdminBeepsIndexRoute
-  AdminCarsIndexRoute: typeof AdminCarsIndexRoute
-  AdminFeedbackIndexRoute: typeof AdminFeedbackIndexRoute
-  AdminNotificationsIndexRoute: typeof AdminNotificationsIndexRoute
-  AdminRatingsIndexRoute: typeof AdminRatingsIndexRoute
-  AdminReportsIndexRoute: typeof AdminReportsIndexRoute
-  AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+  PublicRouteRoute: typeof PublicRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_public': {
+      id: '/_public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public/': {
+      id: '/_public/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicIndexRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
-    '/download': {
-      id: '/download'
+    '/_public/download': {
+      id: '/_public/download'
       path: '/download'
       fullPath: '/download'
-      preLoaderRoute: typeof DownloadRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicDownloadRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
-    '/login': {
-      id: '/login'
+    '/_public/login': {
+      id: '/_public/login'
       path: '/login'
       fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicLoginRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
-    '/privacy': {
-      id: '/privacy'
+    '/_public/privacy': {
+      id: '/_public/privacy'
       path: '/privacy'
       fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicPrivacyRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
-    '/signup': {
-      id: '/signup'
+    '/_public/signup': {
+      id: '/_public/signup'
       path: '/signup'
       fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicSignupRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
-    '/terms': {
-      id: '/terms'
+    '/_public/terms': {
+      id: '/_public/terms'
       path: '/terms'
       fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account/delete': {
-      id: '/account/delete'
-      path: '/account/delete'
-      fullPath: '/account/delete'
-      preLoaderRoute: typeof AccountDeleteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicTermsRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
     '/admin/health': {
       id: '/admin/health'
-      path: '/admin/health'
+      path: '/health'
       fullPath: '/admin/health'
       preLoaderRoute: typeof AdminHealthRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/leaderboards': {
       id: '/admin/leaderboards'
-      path: '/admin/leaderboards'
+      path: '/leaderboards'
       fullPath: '/admin/leaderboards'
       preLoaderRoute: typeof AdminLeaderboardsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/payments': {
       id: '/admin/payments'
-      path: '/admin/payments'
+      path: '/payments'
       fullPath: '/admin/payments'
       preLoaderRoute: typeof AdminPaymentsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/redis': {
       id: '/admin/redis'
-      path: '/admin/redis'
+      path: '/redis'
       fullPath: '/admin/redis'
       preLoaderRoute: typeof AdminRedisRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
-    '/password/change': {
-      id: '/password/change'
+    '/_public/account/delete': {
+      id: '/_public/account/delete'
+      path: '/account/delete'
+      fullPath: '/account/delete'
+      preLoaderRoute: typeof PublicAccountDeleteRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/password/change': {
+      id: '/_public/password/change'
       path: '/password/change'
       fullPath: '/password/change'
-      preLoaderRoute: typeof PasswordChangeRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicPasswordChangeRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
-    '/password/forgot': {
-      id: '/password/forgot'
+    '/_public/password/forgot': {
+      id: '/_public/password/forgot'
       path: '/password/forgot'
       fullPath: '/password/forgot'
-      preLoaderRoute: typeof PasswordForgotRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicPasswordForgotRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
-    '/profile/edit': {
-      id: '/profile/edit'
+    '/_public/profile/edit': {
+      id: '/_public/profile/edit'
       path: '/profile/edit'
       fullPath: '/profile/edit'
-      preLoaderRoute: typeof ProfileEditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account/verify/$id': {
-      id: '/account/verify/$id'
-      path: '/account/verify/$id'
-      fullPath: '/account/verify/$id'
-      preLoaderRoute: typeof AccountVerifyIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicProfileEditRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
     '/admin/beepers/': {
       id: '/admin/beepers/'
-      path: '/admin/beepers'
+      path: '/beepers'
       fullPath: '/admin/beepers/'
       preLoaderRoute: typeof AdminBeepersIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/beeps/': {
       id: '/admin/beeps/'
-      path: '/admin/beeps'
+      path: '/beeps'
       fullPath: '/admin/beeps/'
       preLoaderRoute: typeof AdminBeepsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/beeps/$beepId': {
       id: '/admin/beeps/$beepId'
-      path: '/admin/beeps/$beepId'
+      path: '/beeps/$beepId'
       fullPath: '/admin/beeps/$beepId'
       preLoaderRoute: typeof AdminBeepsBeepIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/beeps/active': {
       id: '/admin/beeps/active'
-      path: '/admin/beeps/active'
+      path: '/beeps/active'
       fullPath: '/admin/beeps/active'
       preLoaderRoute: typeof AdminBeepsActiveRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/cars/': {
       id: '/admin/cars/'
-      path: '/admin/cars'
+      path: '/cars'
       fullPath: '/admin/cars/'
       preLoaderRoute: typeof AdminCarsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/feedback/': {
       id: '/admin/feedback/'
-      path: '/admin/feedback'
+      path: '/feedback'
       fullPath: '/admin/feedback/'
       preLoaderRoute: typeof AdminFeedbackIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/leaderboards/$': {
       id: '/admin/leaderboards/$'
@@ -757,66 +755,73 @@ declare module '@tanstack/react-router' {
     }
     '/admin/notifications/': {
       id: '/admin/notifications/'
-      path: '/admin/notifications'
+      path: '/notifications'
       fullPath: '/admin/notifications/'
       preLoaderRoute: typeof AdminNotificationsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/ratings/': {
       id: '/admin/ratings/'
-      path: '/admin/ratings'
+      path: '/ratings'
       fullPath: '/admin/ratings/'
       preLoaderRoute: typeof AdminRatingsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/ratings/$ratingId': {
       id: '/admin/ratings/$ratingId'
-      path: '/admin/ratings/$ratingId'
+      path: '/ratings/$ratingId'
       fullPath: '/admin/ratings/$ratingId'
       preLoaderRoute: typeof AdminRatingsRatingIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/reports/': {
       id: '/admin/reports/'
-      path: '/admin/reports'
+      path: '/reports'
       fullPath: '/admin/reports/'
       preLoaderRoute: typeof AdminReportsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/reports/$reportId': {
       id: '/admin/reports/$reportId'
-      path: '/admin/reports/$reportId'
+      path: '/reports/$reportId'
       fullPath: '/admin/reports/$reportId'
       preLoaderRoute: typeof AdminReportsReportIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/users/': {
       id: '/admin/users/'
-      path: '/admin/users'
+      path: '/users'
       fullPath: '/admin/users/'
       preLoaderRoute: typeof AdminUsersIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/users/$userId': {
       id: '/admin/users/$userId'
-      path: '/admin/users/$userId'
+      path: '/users/$userId'
       fullPath: '/admin/users/$userId'
       preLoaderRoute: typeof AdminUsersUserIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/users/domain': {
       id: '/admin/users/domain'
-      path: '/admin/users/domain'
+      path: '/users/domain'
       fullPath: '/admin/users/domain'
       preLoaderRoute: typeof AdminUsersDomainRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
-    '/password/reset/$id': {
-      id: '/password/reset/$id'
+    '/_public/account/verify/$id': {
+      id: '/_public/account/verify/$id'
+      path: '/account/verify/$id'
+      fullPath: '/account/verify/$id'
+      preLoaderRoute: typeof PublicAccountVerifyIdRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/password/reset/$id': {
+      id: '/_public/password/reset/$id'
       path: '/password/reset/$id'
       fullPath: '/password/reset/$id'
-      preLoaderRoute: typeof PasswordResetIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicPasswordResetIdRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
     '/admin/users/$userId/$': {
       id: '/admin/users/$userId/$'
@@ -905,6 +910,40 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface PublicRouteRouteChildren {
+  PublicDownloadRoute: typeof PublicDownloadRoute
+  PublicLoginRoute: typeof PublicLoginRoute
+  PublicPrivacyRoute: typeof PublicPrivacyRoute
+  PublicSignupRoute: typeof PublicSignupRoute
+  PublicTermsRoute: typeof PublicTermsRoute
+  PublicIndexRoute: typeof PublicIndexRoute
+  PublicAccountDeleteRoute: typeof PublicAccountDeleteRoute
+  PublicPasswordChangeRoute: typeof PublicPasswordChangeRoute
+  PublicPasswordForgotRoute: typeof PublicPasswordForgotRoute
+  PublicProfileEditRoute: typeof PublicProfileEditRoute
+  PublicAccountVerifyIdRoute: typeof PublicAccountVerifyIdRoute
+  PublicPasswordResetIdRoute: typeof PublicPasswordResetIdRoute
+}
+
+const PublicRouteRouteChildren: PublicRouteRouteChildren = {
+  PublicDownloadRoute: PublicDownloadRoute,
+  PublicLoginRoute: PublicLoginRoute,
+  PublicPrivacyRoute: PublicPrivacyRoute,
+  PublicSignupRoute: PublicSignupRoute,
+  PublicTermsRoute: PublicTermsRoute,
+  PublicIndexRoute: PublicIndexRoute,
+  PublicAccountDeleteRoute: PublicAccountDeleteRoute,
+  PublicPasswordChangeRoute: PublicPasswordChangeRoute,
+  PublicPasswordForgotRoute: PublicPasswordForgotRoute,
+  PublicProfileEditRoute: PublicProfileEditRoute,
+  PublicAccountVerifyIdRoute: PublicAccountVerifyIdRoute,
+  PublicPasswordResetIdRoute: PublicPasswordResetIdRoute,
+}
+
+const PublicRouteRouteWithChildren = PublicRouteRoute._addFileChildren(
+  PublicRouteRouteChildren,
+)
+
 interface AdminLeaderboardsRouteChildren {
   AdminLeaderboardsSplatRoute: typeof AdminLeaderboardsSplatRoute
   AdminLeaderboardsRidesRoute: typeof AdminLeaderboardsRidesRoute
@@ -960,29 +999,38 @@ const AdminUsersUserIdRouteChildren: AdminUsersUserIdRouteChildren = {
 const AdminUsersUserIdRouteWithChildren =
   AdminUsersUserIdRoute._addFileChildren(AdminUsersUserIdRouteChildren)
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  DownloadRoute: DownloadRoute,
-  LoginRoute: LoginRoute,
-  PrivacyRoute: PrivacyRoute,
-  SignupRoute: SignupRoute,
-  TermsRoute: TermsRoute,
-  AccountDeleteRoute: AccountDeleteRoute,
+interface AdminRouteRouteChildren {
+  AdminHealthRoute: typeof AdminHealthRoute
+  AdminLeaderboardsRoute: typeof AdminLeaderboardsRouteWithChildren
+  AdminPaymentsRoute: typeof AdminPaymentsRoute
+  AdminRedisRoute: typeof AdminRedisRoute
+  AdminBeepsBeepIdRoute: typeof AdminBeepsBeepIdRoute
+  AdminBeepsActiveRoute: typeof AdminBeepsActiveRoute
+  AdminRatingsRatingIdRoute: typeof AdminRatingsRatingIdRoute
+  AdminReportsReportIdRoute: typeof AdminReportsReportIdRoute
+  AdminUsersUserIdRoute: typeof AdminUsersUserIdRouteWithChildren
+  AdminUsersDomainRoute: typeof AdminUsersDomainRoute
+  AdminBeepersIndexRoute: typeof AdminBeepersIndexRoute
+  AdminBeepsIndexRoute: typeof AdminBeepsIndexRoute
+  AdminCarsIndexRoute: typeof AdminCarsIndexRoute
+  AdminFeedbackIndexRoute: typeof AdminFeedbackIndexRoute
+  AdminNotificationsIndexRoute: typeof AdminNotificationsIndexRoute
+  AdminRatingsIndexRoute: typeof AdminRatingsIndexRoute
+  AdminReportsIndexRoute: typeof AdminReportsIndexRoute
+  AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminHealthRoute: AdminHealthRoute,
   AdminLeaderboardsRoute: AdminLeaderboardsRouteWithChildren,
   AdminPaymentsRoute: AdminPaymentsRoute,
   AdminRedisRoute: AdminRedisRoute,
-  PasswordChangeRoute: PasswordChangeRoute,
-  PasswordForgotRoute: PasswordForgotRoute,
-  ProfileEditRoute: ProfileEditRoute,
-  AccountVerifyIdRoute: AccountVerifyIdRoute,
   AdminBeepsBeepIdRoute: AdminBeepsBeepIdRoute,
   AdminBeepsActiveRoute: AdminBeepsActiveRoute,
   AdminRatingsRatingIdRoute: AdminRatingsRatingIdRoute,
   AdminReportsReportIdRoute: AdminReportsReportIdRoute,
   AdminUsersUserIdRoute: AdminUsersUserIdRouteWithChildren,
   AdminUsersDomainRoute: AdminUsersDomainRoute,
-  PasswordResetIdRoute: PasswordResetIdRoute,
   AdminBeepersIndexRoute: AdminBeepersIndexRoute,
   AdminBeepsIndexRoute: AdminBeepsIndexRoute,
   AdminCarsIndexRoute: AdminCarsIndexRoute,
@@ -991,6 +1039,15 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRatingsIndexRoute: AdminRatingsIndexRoute,
   AdminReportsIndexRoute: AdminReportsIndexRoute,
   AdminUsersIndexRoute: AdminUsersIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  PublicRouteRoute: PublicRouteRouteWithChildren,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

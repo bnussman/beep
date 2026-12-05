@@ -1,11 +1,11 @@
-import { orpc } from "../../utils/orpc";
+import { orpc } from "../../../utils/orpc";
 import { ORPCError } from "@orpc/client";
 import { useMutation } from "@tanstack/react-query";
 import { Controller, useForm } from "react-hook-form";
 import { createFileRoute } from "@tanstack/react-router";
 import { Alert, Button, FieldError, Form, Input, Label, TextField, Typography } from "@heroui/react";
 
-export const Route = createFileRoute('/password/reset/$id')({
+export const Route = createFileRoute('/_public/password/reset/$id')({
   component: ResetPassword,
 });
 

@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { Loading } from "../../components/Loading";
+import { Loading } from "../../../components/Loading";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
-import { orpc } from "../../utils/orpc";
+import { orpc } from "../../../utils/orpc";
 import { Alert } from "@heroui/react";
 
-export const Route = createFileRoute('/account/verify/$id')({
+export const Route = createFileRoute('/_public/account/verify/$id')({
   component: VerifyAccount,
 });
 
