@@ -1,6 +1,6 @@
 {
   "type": "base",
-  "version": "10",
+  "version": "9",
   "dialect": "postgres",
   "id": "4e49578d-6dbd-4072-b3ab-cda016d4a41f",
   "prevIds": [
@@ -1908,6 +1908,7 @@
       "where": null,
       "with": "",
       "method": "btree",
+      "concurrently": false,
       "entityType": "indexes"
     },
     {
@@ -1935,6 +1936,7 @@
       "where": null,
       "with": "",
       "method": "btree",
+      "concurrently": false,
       "entityType": "indexes"
     },
     {
@@ -1955,6 +1957,7 @@
       "where": null,
       "with": "",
       "method": "btree",
+      "concurrently": false,
       "entityType": "indexes"
     },
     {
@@ -1975,6 +1978,7 @@
       "where": null,
       "with": "",
       "method": "btree",
+      "concurrently": false,
       "entityType": "indexes"
     },
     {
@@ -1995,6 +1999,7 @@
       "where": null,
       "with": "",
       "method": "btree",
+      "concurrently": false,
       "entityType": "indexes"
     },
     {
