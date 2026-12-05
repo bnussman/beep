@@ -1,10 +1,10 @@
 import { Controller, useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { orpc } from "../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { ORPCError } from "@orpc/client";
 import { Alert, Button, FieldError, Form, Label, TextField, Typography } from "@heroui/react";
-import { PasswordInput } from "../../../components/PasswordInput";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export const Route = createFileRoute('/(public)/password/change')({
   component: ChangePassword,

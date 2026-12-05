@@ -1,12 +1,12 @@
 import { RouterInputs } from "@beep/api";
-import { orpc } from "../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { ORPCError } from "@orpc/client";
 import { useQuery } from "@tanstack/react-query";
 import { useMutation } from "@tanstack/react-query";
 import { Controller, useForm } from "react-hook-form";
 import { createFileRoute } from "@tanstack/react-router";
 import { CreditCardIcon, EnvelopeIcon, MoneyIcon, PhoneIcon } from "@phosphor-icons/react";
-import { Loading } from "../../../components/Loading";
+import { Loading } from "@/components/Loading";
 import {
   Alert,
   Avatar,

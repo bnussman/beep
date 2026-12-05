@@ -1,6 +1,6 @@
-import iPhoneDark from "../../assets/dark.webp?url";
-import iPhoneLight from "../../assets/light.webp?url";
-import { getDownloadLink } from "../../utils/utils";
+import iPhoneDark from "@/assets/dark.webp?url";
+import iPhoneLight from "@/assets/light.webp?url";
+import { getDownloadLink } from "@/utils/utils";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button, Typography } from "@heroui/react";
 

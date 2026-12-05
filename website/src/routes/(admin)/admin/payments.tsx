@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, createFileRoute } from "@tanstack/react-router";
 import { keepPreviousData } from "@tanstack/react-query";
-import { PaginationFooter } from "../../../components/PaginationFooter";
-import { TableEmpty } from "../../../components/TableEmpty";
-import { TableLoading } from "../../../components/TableLoading";
-import { TableError } from "../../../components/TableError";
+import { PaginationFooter } from "@/components/PaginationFooter";
+import { TableEmpty } from "@/components/TableEmpty";
+import { TableLoading } from "@/components/TableLoading";
+import { TableError } from "@/components/TableError";
 import { Table, Typography } from "@heroui/react";
-import { orpc } from "../../../utils/orpc";
-import { BasicUser } from "../../../components/BasicUser";
+import { orpc } from "@/utils/orpc";
+import { BasicUser } from "@/components/BasicUser";
 
 export const Route = createFileRoute("/(admin)/admin/payments")({
   component: Payments,

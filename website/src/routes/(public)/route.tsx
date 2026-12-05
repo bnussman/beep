@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { Banners } from "../../components/Banners";
-import { Footer } from "../../components/Footer";
+import { Banners } from "@/components/Banners";
+import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/(public)")({
   component: PublicLayout,

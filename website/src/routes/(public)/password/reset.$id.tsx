@@ -1,4 +1,4 @@
-import { orpc } from "../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { ORPCError } from "@orpc/client";
 import { useMutation } from "@tanstack/react-query";
 import { Controller, useForm } from "react-hook-form";

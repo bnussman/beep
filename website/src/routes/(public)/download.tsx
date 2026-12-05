@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getDownloadLink } from "../../utils/utils";
+import { getDownloadLink } from "@/utils/utils";
 import { createFileRoute } from "@tanstack/react-router";
 import { Typography, Spinner } from "@heroui/react";
 

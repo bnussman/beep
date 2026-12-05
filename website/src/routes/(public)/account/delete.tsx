@@ -1,10 +1,10 @@
-import { orpc } from "../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Loading } from "../../../components/Loading";
+import { Loading } from "@/components/Loading";
 import { toast, Alert, AlertDialog, Button, Typography, useOverlayState } from "@heroui/react";
-import { Link } from "../../../components/Link";
+import { Link } from "@/components/Link";
 
 export const Route = createFileRoute('/(public)/account/delete')({
   component: DeleteAccount,

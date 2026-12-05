@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { Banners } from "../../../components/Banners";
+import { Banners } from "@/components/Banners";
 
 export const Route = createFileRoute("/(admin)/admin")({
   component: AdminLayout,

@@ -1,8 +1,8 @@
-import { Loading } from "../../../components/Loading";
+import { Loading } from "@/components/Loading";
 import { createFileRoute } from "@tanstack/react-router";
 import { Alert, Typography } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
-import { orpc } from "../../../utils/orpc";
+import { orpc } from "@/utils/orpc";
 
 export const Route = createFileRoute("/(admin)/admin/redis")({
   component: Redis,
