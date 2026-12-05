@@ -81,40 +81,6 @@ export async function syncUserPayments(userId: string) {
   return await getActivePayments(userId);
 }
 
-export async function getPaymentsCountv1(userId: string) {
-  if (!userId) {
-    throw new Error("No user id provided when syncing payments.");
-  }
-
-  if (!REVENUE_CAT_SECRET_V1) {
-    throw new Error("No REVENUE_CAT_SECRET in env.");
-  }
-
-  const { data } = await subscribers({
-    method: "GET",
-    path: {
-      app_user_id: userId,
-    },
-    throwOnError: true,
-    headers: {
-      accept: "application/json",
-      Authorization: `Bearer ${REVENUE_CAT_SECRET_V1}`,
-    },
-  });
-
-  const products = Object.values(
-    data.subscriber.non_subscriptions,
-  ).flatMap((item) => item);
-
-  const map = new Map<string, any>();
-
-  for (const product of products) {
-    map.set(product.id, product);
-  }
-
-  return map.size;
-}
-
 /**
  * Fetches a single page of a customer's purchases from the RevenueCat v2 API
  */
@@ -164,7 +130,6 @@ export async function syncUserPaymentsv2(userId: string) {
 
   let nextPage: string | null = null;
 
-  const map = new Map<string, any>();
 
   do {
     const data = await listPurchasesPage(userId, nextPage);
@@ -172,29 +137,25 @@ export async function syncUserPaymentsv2(userId: string) {
     nextPage = getNextPageFromUrl(data.next_page);
 
     for (const purchase of data.items) {
-      map.set(purchase.id, purchase);
       const productSlug = productIdToProductSlug[purchase.product_id];
       const created = new Date(purchase.purchased_at);
 
-      // try {
-      //   await db.insert(payments).values({
-      //     id: purchase.id,
-      //     user_id: userId,
-      //     store: purchase.store as Store,
-      //     storeId: purchase.store_purchase_identifier,
-      //     price: String(productPrice[productSlug]),
-      //     productId: productSlug,
-      //     created,
-      //     expires: new Date(created.getTime() + productExpireTimes[productSlug]),
-      //   });
-      // } catch (error) {
-      //   console.error("payment might already be stored", error);
-      // }
+      try {
+        await db.insert(payments).values({
+          id: purchase.id,
+          user_id: userId,
+          store: purchase.store as Store,
+          storeId: purchase.store_purchase_identifier,
+          price: String(productPrice[productSlug]),
+          productId: productSlug,
+          created,
+          expires: new Date(created.getTime() + productExpireTimes[productSlug]),
+        });
+      } catch (error) {
+        console.error("payment might already be stored", error);
+      }
     }
   } while (nextPage);
-
-  console.log("API v2 purchase count:", map.size);
-
 
   return await getActivePayments(userId);
 }
