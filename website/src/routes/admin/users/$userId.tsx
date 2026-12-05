@@ -4,6 +4,7 @@ import { useSubscription } from "../../../utils/subscriptions";
 import { Loading } from "../../../components/Loading";
 import { ClearQueueDialog } from "../../../components/ClearQueueDialog";
 import { SendNotificationDialog } from "../../../components/SendNotificationDialog";
+import { MigrateUserDialog } from "../../../components/MigrateUserDialog";
 import { PhotoDialog } from "../../../components/PhotoDialog";
 import { DeleteUserDialog } from "../../../components/DeleteUserDialog";
 import { DateTime } from "luxon";
@@ -87,6 +88,8 @@ function User() {
   const [isSendNotificationOpen, setIsSendNotificationOpen] = useState(false);
 
   const [isPhotoOpen, setIsPhotoOpen] = useState(false);
+
+  const [isMigrateOpen, setIsMigrateOpen] = useState(false);
 
   const onVerify = () => {
     updateUser({
@@ -199,6 +202,13 @@ function User() {
           </Button>
           <Button
             size="sm"
+            onPress={() => setIsMigrateOpen(true)}
+            variant="tertiary"
+          >
+            Migrate User's Entities
+          </Button>
+          <Button
+            size="sm"
             onPress={onSyncPayments}
             isPending={isSyncingPayments}
             variant="tertiary"
@@ -270,6 +280,11 @@ function User() {
         src={user.photo}
         isOpen={isPhotoOpen}
         onClose={() => setIsPhotoOpen(false)}
+      />
+      <MigrateUserDialog
+        userId={user.id}
+        isOpen={isMigrateOpen}
+        onClose={() => setIsMigrateOpen(false)}
       />
     </div>
   );
