@@ -148,6 +148,7 @@
         "tanstack-theme-kit": "^0.2.1",
       },
       "devDependencies": {
+        "@beep/api": "workspace:*",
         "@tailwindcss/vite": "^4.3.5",
         "@types/luxon": "^3.7.6",
         "@types/react": "19.3.0",
