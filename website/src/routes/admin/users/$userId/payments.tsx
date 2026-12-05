@@ -41,22 +41,18 @@ function PaymentsTable() {
           <Table.Content aria-label="User payments">
             <Table.Header>
               <Table.Column isRowHeader>RevenuCat ID</Table.Column>
-              <Table.Column>Store</Table.Column>
-              <Table.Column>Store Identifier</Table.Column>
               <Table.Column>Product ID</Table.Column>
               <Table.Column>Price</Table.Column>
               <Table.Column>Purchased</Table.Column>
               <Table.Column>Expires</Table.Column>
             </Table.Header>
             <Table.Body>
-            {isLoading && <TableLoading colSpan={7} />}
-            {error && <TableError colSpan={7} error={error.message} />}
-            {data?.results === 0 && <TableEmpty colSpan={7} />}
+            {isLoading && <TableLoading colSpan={5} />}
+            {error && <TableError colSpan={5} error={error.message} />}
+            {data?.results === 0 && <TableEmpty colSpan={5} />}
             {data?.payments.map((payment) => (
               <Table.Row key={payment.id}>
                 <Table.Cell>{payment.id}</Table.Cell>
-                <Table.Cell>{payment.store}</Table.Cell>
-                <Table.Cell>{payment.storeId}</Table.Cell>
                 <Table.Cell>{payment.productId}</Table.Cell>
                 <Table.Cell>{payment.price}</Table.Cell>
                 <Table.Cell>
