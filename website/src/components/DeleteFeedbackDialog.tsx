@@ -1,7 +1,7 @@
 import { orpc } from "../utils/orpc";
 import { useMutation } from "@tanstack/react-query";
 import { useQueryClient } from "@tanstack/react-query";
-import { RouterOutputs } from "../../../api/src";
+import { RouterOutputs } from "@beep/api";
 import { Alert, AlertDialog, Button } from "@heroui/react";
 
 type Feedback = RouterOutputs["feedback"]["feedback"]["feedback"][number];
