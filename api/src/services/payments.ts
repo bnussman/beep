@@ -50,18 +50,11 @@ export async function syncUserPayments(userId: string) {
     data.subscriber.non_subscriptions,
   ) as Product[];
 
-  let attemptedInsertCount = 0;
-  let successfulInsertCount = 0;
-
-  const errors = new Map<string, number>();
-
   for (const product of products) {
     for (const paymentItem of data.subscriber.non_subscriptions[product]) {
       const created = new Date(paymentItem.purchase_date);
 
-
       try {
-        attemptedInsertCount++;
         await db.insert(payments).values({
           id: paymentItem.id,
           user_id: userId,
@@ -72,22 +65,11 @@ export async function syncUserPayments(userId: string) {
           created,
           expires: new Date(created.getTime() + productExpireTimes[product]),
         });
-        successfulInsertCount++;
       } catch (error) {
-        // console.error("payment might already be stored", error);
-        const errorKey = (error as any)?.cause?.code ?? (error as Error).toString();
-        errors.set(errorKey, (errors.get(errorKey) || 0) + 1);
+        console.error("payment might already be stored", error);
       }
     }
   }
-
-  const errorsString = Array.from(errors.entries())
-    .map(([error, count]) => `${error}: ${count}`)
-    .join(", ");
-
-  console.log(errorsString)
-
-  Sentry.logger.info("Payments synced (v1)", { count: attemptedInsertCount, successful: successfulInsertCount, userId, errors: errorsString });
 
   return await getActivePayments(userId);
 }
