@@ -9,7 +9,7 @@ import { useMutation } from "@tanstack/react-query";
 import { orpc } from "@/utils/orpc";
 import type { MapLayerMouseEvent } from "react-map-gl/maplibre";
 
-export const Route = createFileRoute('/(admin)/admin/users/$userId/edit/location')({
+export const Route = createFileRoute('/(admin)/admin/users/$userId/(pages)/edit/location')({
   component: EditLocation
 })
 

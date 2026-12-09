@@ -8,7 +8,7 @@ import { TableError } from "@/components/TableError";
 import { TableEmpty } from "@/components/TableEmpty";
 import { Table } from "@heroui/react";
 
-export const Route = createFileRoute("/(admin)/admin/users/$userId/payments")({
+export const Route = createFileRoute("/(admin)/admin/users/$userId/(tabs)/payments")({
   component: PaymentsTable,
 });
 

@@ -1,9 +1,10 @@
 import { orpc } from "@/utils/orpc";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
-import { Alert, Spinner, Tabs, Typography } from "@heroui/react";
+import { Alert, Tabs, Typography } from "@heroui/react";
+import { Loading } from "@/components/Loading";
 
-export const Route = createFileRoute('/(admin)/admin/users/$userId/edit')({
+export const Route = createFileRoute('/(admin)/admin/users/$userId/(pages)/edit')({
   component: Edit,
 });
 
@@ -19,7 +20,7 @@ function Edit() {
   );
 
   if (isLoading) {
-    return <Spinner size="xl" />;
+    return <Loading />;
   }
 
   if (error) {

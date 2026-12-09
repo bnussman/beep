@@ -39,22 +39,22 @@ import { Route as adminAdminRatingsRatingIdRouteImport } from './routes/(admin)/
 import { Route as adminAdminReportsIndexRouteImport } from './routes/(admin)/admin/reports/index'
 import { Route as adminAdminReportsReportIdRouteImport } from './routes/(admin)/admin/reports/$reportId'
 import { Route as adminAdminUsersIndexRouteImport } from './routes/(admin)/admin/users/index'
-import { Route as adminAdminUsersUserIdRouteImport } from './routes/(admin)/admin/users/$userId'
 import { Route as adminAdminUsersDomainRouteImport } from './routes/(admin)/admin/users/domain'
 import { Route as publicAccountVerifyIdRouteImport } from './routes/(public)/account/verify.$id'
 import { Route as publicPasswordResetIdRouteImport } from './routes/(public)/password/reset.$id'
-import { Route as adminAdminUsersUserIdSplatRouteImport } from './routes/(admin)/admin/users/$userId/$'
-import { Route as adminAdminUsersUserIdBeepsRouteImport } from './routes/(admin)/admin/users/$userId/beeps'
-import { Route as adminAdminUsersUserIdCarsRouteImport } from './routes/(admin)/admin/users/$userId/cars'
-import { Route as adminAdminUsersUserIdEditRouteImport } from './routes/(admin)/admin/users/$userId/edit'
-import { Route as adminAdminUsersUserIdLocationRouteImport } from './routes/(admin)/admin/users/$userId/location'
-import { Route as adminAdminUsersUserIdPaymentsRouteImport } from './routes/(admin)/admin/users/$userId/payments'
-import { Route as adminAdminUsersUserIdQueueRouteImport } from './routes/(admin)/admin/users/$userId/queue'
-import { Route as adminAdminUsersUserIdRatingsRouteImport } from './routes/(admin)/admin/users/$userId/ratings'
-import { Route as adminAdminUsersUserIdReportsRouteImport } from './routes/(admin)/admin/users/$userId/reports'
-import { Route as adminAdminUsersUserIdRideRouteImport } from './routes/(admin)/admin/users/$userId/ride'
-import { Route as adminAdminUsersUserIdEditSplatRouteImport } from './routes/(admin)/admin/users/$userId/edit/$'
-import { Route as adminAdminUsersUserIdEditLocationRouteImport } from './routes/(admin)/admin/users/$userId/edit/location'
+import { Route as adminAdminUsersUserIdtabsRouteRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/route'
+import { Route as adminAdminUsersUserIdpagesEditRouteImport } from './routes/(admin)/admin/users/$userId/(pages)/edit'
+import { Route as adminAdminUsersUserIdtabsSplatRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/$'
+import { Route as adminAdminUsersUserIdtabsBeepsRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/beeps'
+import { Route as adminAdminUsersUserIdtabsCarsRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/cars'
+import { Route as adminAdminUsersUserIdtabsLocationRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/location'
+import { Route as adminAdminUsersUserIdtabsPaymentsRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/payments'
+import { Route as adminAdminUsersUserIdtabsQueueRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/queue'
+import { Route as adminAdminUsersUserIdtabsRatingsRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/ratings'
+import { Route as adminAdminUsersUserIdtabsReportsRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/reports'
+import { Route as adminAdminUsersUserIdtabsRideRouteImport } from './routes/(admin)/admin/users/$userId/(tabs)/ride'
+import { Route as adminAdminUsersUserIdpagesEditSplatRouteImport } from './routes/(admin)/admin/users/$userId/(pages)/edit/$'
+import { Route as adminAdminUsersUserIdpagesEditLocationRouteImport } from './routes/(admin)/admin/users/$userId/(pages)/edit/location'
 
 const publicRouteRoute = publicRouteRouteImport.update({
   id: '/(public)',
@@ -210,11 +210,6 @@ const adminAdminUsersIndexRoute = adminAdminUsersIndexRouteImport.update({
   path: '/users/',
   getParentRoute: () => adminAdminRouteRoute,
 } as any)
-const adminAdminUsersUserIdRoute = adminAdminUsersUserIdRouteImport.update({
-  id: '/users/$userId',
-  path: '/users/$userId',
-  getParentRoute: () => adminAdminRouteRoute,
-} as any)
 const adminAdminUsersDomainRoute = adminAdminUsersDomainRouteImport.update({
   id: '/users/domain',
   path: '/users/domain',
@@ -230,77 +225,83 @@ const publicPasswordResetIdRoute = publicPasswordResetIdRouteImport.update({
   path: '/password/reset/$id',
   getParentRoute: () => publicRouteRoute,
 } as any)
-const adminAdminUsersUserIdSplatRoute =
-  adminAdminUsersUserIdSplatRouteImport.update({
+const adminAdminUsersUserIdtabsRouteRoute =
+  adminAdminUsersUserIdtabsRouteRouteImport.update({
+    id: '/users/$userId/(tabs)',
+    path: '/users/$userId',
+    getParentRoute: () => adminAdminRouteRoute,
+  } as any)
+const adminAdminUsersUserIdpagesEditRoute =
+  adminAdminUsersUserIdpagesEditRouteImport.update({
+    id: '/users/$userId/(pages)/edit',
+    path: '/users/$userId/edit',
+    getParentRoute: () => adminAdminRouteRoute,
+  } as any)
+const adminAdminUsersUserIdtabsSplatRoute =
+  adminAdminUsersUserIdtabsSplatRouteImport.update({
     id: '/$',
     path: '/$',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdBeepsRoute =
-  adminAdminUsersUserIdBeepsRouteImport.update({
+const adminAdminUsersUserIdtabsBeepsRoute =
+  adminAdminUsersUserIdtabsBeepsRouteImport.update({
     id: '/beeps',
     path: '/beeps',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdCarsRoute =
-  adminAdminUsersUserIdCarsRouteImport.update({
+const adminAdminUsersUserIdtabsCarsRoute =
+  adminAdminUsersUserIdtabsCarsRouteImport.update({
     id: '/cars',
     path: '/cars',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdEditRoute =
-  adminAdminUsersUserIdEditRouteImport.update({
-    id: '/edit',
-    path: '/edit',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
-  } as any)
-const adminAdminUsersUserIdLocationRoute =
-  adminAdminUsersUserIdLocationRouteImport.update({
+const adminAdminUsersUserIdtabsLocationRoute =
+  adminAdminUsersUserIdtabsLocationRouteImport.update({
     id: '/location',
     path: '/location',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdPaymentsRoute =
-  adminAdminUsersUserIdPaymentsRouteImport.update({
+const adminAdminUsersUserIdtabsPaymentsRoute =
+  adminAdminUsersUserIdtabsPaymentsRouteImport.update({
     id: '/payments',
     path: '/payments',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdQueueRoute =
-  adminAdminUsersUserIdQueueRouteImport.update({
+const adminAdminUsersUserIdtabsQueueRoute =
+  adminAdminUsersUserIdtabsQueueRouteImport.update({
     id: '/queue',
     path: '/queue',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdRatingsRoute =
-  adminAdminUsersUserIdRatingsRouteImport.update({
+const adminAdminUsersUserIdtabsRatingsRoute =
+  adminAdminUsersUserIdtabsRatingsRouteImport.update({
     id: '/ratings',
     path: '/ratings',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdReportsRoute =
-  adminAdminUsersUserIdReportsRouteImport.update({
+const adminAdminUsersUserIdtabsReportsRoute =
+  adminAdminUsersUserIdtabsReportsRouteImport.update({
     id: '/reports',
     path: '/reports',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdRideRoute =
-  adminAdminUsersUserIdRideRouteImport.update({
+const adminAdminUsersUserIdtabsRideRoute =
+  adminAdminUsersUserIdtabsRideRouteImport.update({
     id: '/ride',
     path: '/ride',
-    getParentRoute: () => adminAdminUsersUserIdRoute,
+    getParentRoute: () => adminAdminUsersUserIdtabsRouteRoute,
   } as any)
-const adminAdminUsersUserIdEditSplatRoute =
-  adminAdminUsersUserIdEditSplatRouteImport.update({
+const adminAdminUsersUserIdpagesEditSplatRoute =
+  adminAdminUsersUserIdpagesEditSplatRouteImport.update({
     id: '/$',
     path: '/$',
-    getParentRoute: () => adminAdminUsersUserIdEditRoute,
+    getParentRoute: () => adminAdminUsersUserIdpagesEditRoute,
   } as any)
-const adminAdminUsersUserIdEditLocationRoute =
-  adminAdminUsersUserIdEditLocationRouteImport.update({
+const adminAdminUsersUserIdpagesEditLocationRoute =
+  adminAdminUsersUserIdpagesEditLocationRouteImport.update({
     id: '/location',
     path: '/location',
-    getParentRoute: () => adminAdminUsersUserIdEditRoute,
+    getParentRoute: () => adminAdminUsersUserIdpagesEditRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -325,7 +326,6 @@ export interface FileRoutesByFullPath {
   '/admin/leaderboards/rides': typeof adminAdminLeaderboardsRidesRoute
   '/admin/ratings/$ratingId': typeof adminAdminRatingsRatingIdRoute
   '/admin/reports/$reportId': typeof adminAdminReportsReportIdRoute
-  '/admin/users/$userId': typeof adminAdminUsersUserIdRouteWithChildren
   '/admin/users/domain': typeof adminAdminUsersDomainRoute
   '/account/verify/$id': typeof publicAccountVerifyIdRoute
   '/password/reset/$id': typeof publicPasswordResetIdRoute
@@ -337,18 +337,19 @@ export interface FileRoutesByFullPath {
   '/admin/ratings/': typeof adminAdminRatingsIndexRoute
   '/admin/reports/': typeof adminAdminReportsIndexRoute
   '/admin/users/': typeof adminAdminUsersIndexRoute
-  '/admin/users/$userId/$': typeof adminAdminUsersUserIdSplatRoute
-  '/admin/users/$userId/beeps': typeof adminAdminUsersUserIdBeepsRoute
-  '/admin/users/$userId/cars': typeof adminAdminUsersUserIdCarsRoute
-  '/admin/users/$userId/edit': typeof adminAdminUsersUserIdEditRouteWithChildren
-  '/admin/users/$userId/location': typeof adminAdminUsersUserIdLocationRoute
-  '/admin/users/$userId/payments': typeof adminAdminUsersUserIdPaymentsRoute
-  '/admin/users/$userId/queue': typeof adminAdminUsersUserIdQueueRoute
-  '/admin/users/$userId/ratings': typeof adminAdminUsersUserIdRatingsRoute
-  '/admin/users/$userId/reports': typeof adminAdminUsersUserIdReportsRoute
-  '/admin/users/$userId/ride': typeof adminAdminUsersUserIdRideRoute
-  '/admin/users/$userId/edit/$': typeof adminAdminUsersUserIdEditSplatRoute
-  '/admin/users/$userId/edit/location': typeof adminAdminUsersUserIdEditLocationRoute
+  '/admin/users/$userId': typeof adminAdminUsersUserIdtabsRouteRouteWithChildren
+  '/admin/users/$userId/edit': typeof adminAdminUsersUserIdpagesEditRouteWithChildren
+  '/admin/users/$userId/$': typeof adminAdminUsersUserIdtabsSplatRoute
+  '/admin/users/$userId/beeps': typeof adminAdminUsersUserIdtabsBeepsRoute
+  '/admin/users/$userId/cars': typeof adminAdminUsersUserIdtabsCarsRoute
+  '/admin/users/$userId/location': typeof adminAdminUsersUserIdtabsLocationRoute
+  '/admin/users/$userId/payments': typeof adminAdminUsersUserIdtabsPaymentsRoute
+  '/admin/users/$userId/queue': typeof adminAdminUsersUserIdtabsQueueRoute
+  '/admin/users/$userId/ratings': typeof adminAdminUsersUserIdtabsRatingsRoute
+  '/admin/users/$userId/reports': typeof adminAdminUsersUserIdtabsReportsRoute
+  '/admin/users/$userId/ride': typeof adminAdminUsersUserIdtabsRideRoute
+  '/admin/users/$userId/edit/$': typeof adminAdminUsersUserIdpagesEditSplatRoute
+  '/admin/users/$userId/edit/location': typeof adminAdminUsersUserIdpagesEditLocationRoute
 }
 export interface FileRoutesByTo {
   '/admin': typeof adminAdminRouteRouteWithChildren
@@ -372,7 +373,6 @@ export interface FileRoutesByTo {
   '/admin/leaderboards/rides': typeof adminAdminLeaderboardsRidesRoute
   '/admin/ratings/$ratingId': typeof adminAdminRatingsRatingIdRoute
   '/admin/reports/$reportId': typeof adminAdminReportsReportIdRoute
-  '/admin/users/$userId': typeof adminAdminUsersUserIdRouteWithChildren
   '/admin/users/domain': typeof adminAdminUsersDomainRoute
   '/account/verify/$id': typeof publicAccountVerifyIdRoute
   '/password/reset/$id': typeof publicPasswordResetIdRoute
@@ -384,18 +384,19 @@ export interface FileRoutesByTo {
   '/admin/ratings': typeof adminAdminRatingsIndexRoute
   '/admin/reports': typeof adminAdminReportsIndexRoute
   '/admin/users': typeof adminAdminUsersIndexRoute
-  '/admin/users/$userId/$': typeof adminAdminUsersUserIdSplatRoute
-  '/admin/users/$userId/beeps': typeof adminAdminUsersUserIdBeepsRoute
-  '/admin/users/$userId/cars': typeof adminAdminUsersUserIdCarsRoute
-  '/admin/users/$userId/edit': typeof adminAdminUsersUserIdEditRouteWithChildren
-  '/admin/users/$userId/location': typeof adminAdminUsersUserIdLocationRoute
-  '/admin/users/$userId/payments': typeof adminAdminUsersUserIdPaymentsRoute
-  '/admin/users/$userId/queue': typeof adminAdminUsersUserIdQueueRoute
-  '/admin/users/$userId/ratings': typeof adminAdminUsersUserIdRatingsRoute
-  '/admin/users/$userId/reports': typeof adminAdminUsersUserIdReportsRoute
-  '/admin/users/$userId/ride': typeof adminAdminUsersUserIdRideRoute
-  '/admin/users/$userId/edit/$': typeof adminAdminUsersUserIdEditSplatRoute
-  '/admin/users/$userId/edit/location': typeof adminAdminUsersUserIdEditLocationRoute
+  '/admin/users/$userId': typeof adminAdminUsersUserIdtabsRouteRouteWithChildren
+  '/admin/users/$userId/edit': typeof adminAdminUsersUserIdpagesEditRouteWithChildren
+  '/admin/users/$userId/$': typeof adminAdminUsersUserIdtabsSplatRoute
+  '/admin/users/$userId/beeps': typeof adminAdminUsersUserIdtabsBeepsRoute
+  '/admin/users/$userId/cars': typeof adminAdminUsersUserIdtabsCarsRoute
+  '/admin/users/$userId/location': typeof adminAdminUsersUserIdtabsLocationRoute
+  '/admin/users/$userId/payments': typeof adminAdminUsersUserIdtabsPaymentsRoute
+  '/admin/users/$userId/queue': typeof adminAdminUsersUserIdtabsQueueRoute
+  '/admin/users/$userId/ratings': typeof adminAdminUsersUserIdtabsRatingsRoute
+  '/admin/users/$userId/reports': typeof adminAdminUsersUserIdtabsReportsRoute
+  '/admin/users/$userId/ride': typeof adminAdminUsersUserIdtabsRideRoute
+  '/admin/users/$userId/edit/$': typeof adminAdminUsersUserIdpagesEditSplatRoute
+  '/admin/users/$userId/edit/location': typeof adminAdminUsersUserIdpagesEditLocationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -421,7 +422,6 @@ export interface FileRoutesById {
   '/(admin)/admin/leaderboards/rides': typeof adminAdminLeaderboardsRidesRoute
   '/(admin)/admin/ratings/$ratingId': typeof adminAdminRatingsRatingIdRoute
   '/(admin)/admin/reports/$reportId': typeof adminAdminReportsReportIdRoute
-  '/(admin)/admin/users/$userId': typeof adminAdminUsersUserIdRouteWithChildren
   '/(admin)/admin/users/domain': typeof adminAdminUsersDomainRoute
   '/(public)/account/verify/$id': typeof publicAccountVerifyIdRoute
   '/(public)/password/reset/$id': typeof publicPasswordResetIdRoute
@@ -433,18 +433,19 @@ export interface FileRoutesById {
   '/(admin)/admin/ratings/': typeof adminAdminRatingsIndexRoute
   '/(admin)/admin/reports/': typeof adminAdminReportsIndexRoute
   '/(admin)/admin/users/': typeof adminAdminUsersIndexRoute
-  '/(admin)/admin/users/$userId/$': typeof adminAdminUsersUserIdSplatRoute
-  '/(admin)/admin/users/$userId/beeps': typeof adminAdminUsersUserIdBeepsRoute
-  '/(admin)/admin/users/$userId/cars': typeof adminAdminUsersUserIdCarsRoute
-  '/(admin)/admin/users/$userId/edit': typeof adminAdminUsersUserIdEditRouteWithChildren
-  '/(admin)/admin/users/$userId/location': typeof adminAdminUsersUserIdLocationRoute
-  '/(admin)/admin/users/$userId/payments': typeof adminAdminUsersUserIdPaymentsRoute
-  '/(admin)/admin/users/$userId/queue': typeof adminAdminUsersUserIdQueueRoute
-  '/(admin)/admin/users/$userId/ratings': typeof adminAdminUsersUserIdRatingsRoute
-  '/(admin)/admin/users/$userId/reports': typeof adminAdminUsersUserIdReportsRoute
-  '/(admin)/admin/users/$userId/ride': typeof adminAdminUsersUserIdRideRoute
-  '/(admin)/admin/users/$userId/edit/$': typeof adminAdminUsersUserIdEditSplatRoute
-  '/(admin)/admin/users/$userId/edit/location': typeof adminAdminUsersUserIdEditLocationRoute
+  '/(admin)/admin/users/$userId/(tabs)': typeof adminAdminUsersUserIdtabsRouteRouteWithChildren
+  '/(admin)/admin/users/$userId/(pages)/edit': typeof adminAdminUsersUserIdpagesEditRouteWithChildren
+  '/(admin)/admin/users/$userId/(tabs)/$': typeof adminAdminUsersUserIdtabsSplatRoute
+  '/(admin)/admin/users/$userId/(tabs)/beeps': typeof adminAdminUsersUserIdtabsBeepsRoute
+  '/(admin)/admin/users/$userId/(tabs)/cars': typeof adminAdminUsersUserIdtabsCarsRoute
+  '/(admin)/admin/users/$userId/(tabs)/location': typeof adminAdminUsersUserIdtabsLocationRoute
+  '/(admin)/admin/users/$userId/(tabs)/payments': typeof adminAdminUsersUserIdtabsPaymentsRoute
+  '/(admin)/admin/users/$userId/(tabs)/queue': typeof adminAdminUsersUserIdtabsQueueRoute
+  '/(admin)/admin/users/$userId/(tabs)/ratings': typeof adminAdminUsersUserIdtabsRatingsRoute
+  '/(admin)/admin/users/$userId/(tabs)/reports': typeof adminAdminUsersUserIdtabsReportsRoute
+  '/(admin)/admin/users/$userId/(tabs)/ride': typeof adminAdminUsersUserIdtabsRideRoute
+  '/(admin)/admin/users/$userId/(pages)/edit/$': typeof adminAdminUsersUserIdpagesEditSplatRoute
+  '/(admin)/admin/users/$userId/(pages)/edit/location': typeof adminAdminUsersUserIdpagesEditLocationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -470,7 +471,6 @@ export interface FileRouteTypes {
     | '/admin/leaderboards/rides'
     | '/admin/ratings/$ratingId'
     | '/admin/reports/$reportId'
-    | '/admin/users/$userId'
     | '/admin/users/domain'
     | '/account/verify/$id'
     | '/password/reset/$id'
@@ -482,10 +482,11 @@ export interface FileRouteTypes {
     | '/admin/ratings/'
     | '/admin/reports/'
     | '/admin/users/'
+    | '/admin/users/$userId'
+    | '/admin/users/$userId/edit'
     | '/admin/users/$userId/$'
     | '/admin/users/$userId/beeps'
     | '/admin/users/$userId/cars'
-    | '/admin/users/$userId/edit'
     | '/admin/users/$userId/location'
     | '/admin/users/$userId/payments'
     | '/admin/users/$userId/queue'
@@ -517,7 +518,6 @@ export interface FileRouteTypes {
     | '/admin/leaderboards/rides'
     | '/admin/ratings/$ratingId'
     | '/admin/reports/$reportId'
-    | '/admin/users/$userId'
     | '/admin/users/domain'
     | '/account/verify/$id'
     | '/password/reset/$id'
@@ -529,10 +529,11 @@ export interface FileRouteTypes {
     | '/admin/ratings'
     | '/admin/reports'
     | '/admin/users'
+    | '/admin/users/$userId'
+    | '/admin/users/$userId/edit'
     | '/admin/users/$userId/$'
     | '/admin/users/$userId/beeps'
     | '/admin/users/$userId/cars'
-    | '/admin/users/$userId/edit'
     | '/admin/users/$userId/location'
     | '/admin/users/$userId/payments'
     | '/admin/users/$userId/queue'
@@ -565,7 +566,6 @@ export interface FileRouteTypes {
     | '/(admin)/admin/leaderboards/rides'
     | '/(admin)/admin/ratings/$ratingId'
     | '/(admin)/admin/reports/$reportId'
-    | '/(admin)/admin/users/$userId'
     | '/(admin)/admin/users/domain'
     | '/(public)/account/verify/$id'
     | '/(public)/password/reset/$id'
@@ -577,18 +577,19 @@ export interface FileRouteTypes {
     | '/(admin)/admin/ratings/'
     | '/(admin)/admin/reports/'
     | '/(admin)/admin/users/'
-    | '/(admin)/admin/users/$userId/$'
-    | '/(admin)/admin/users/$userId/beeps'
-    | '/(admin)/admin/users/$userId/cars'
-    | '/(admin)/admin/users/$userId/edit'
-    | '/(admin)/admin/users/$userId/location'
-    | '/(admin)/admin/users/$userId/payments'
-    | '/(admin)/admin/users/$userId/queue'
-    | '/(admin)/admin/users/$userId/ratings'
-    | '/(admin)/admin/users/$userId/reports'
-    | '/(admin)/admin/users/$userId/ride'
-    | '/(admin)/admin/users/$userId/edit/$'
-    | '/(admin)/admin/users/$userId/edit/location'
+    | '/(admin)/admin/users/$userId/(tabs)'
+    | '/(admin)/admin/users/$userId/(pages)/edit'
+    | '/(admin)/admin/users/$userId/(tabs)/$'
+    | '/(admin)/admin/users/$userId/(tabs)/beeps'
+    | '/(admin)/admin/users/$userId/(tabs)/cars'
+    | '/(admin)/admin/users/$userId/(tabs)/location'
+    | '/(admin)/admin/users/$userId/(tabs)/payments'
+    | '/(admin)/admin/users/$userId/(tabs)/queue'
+    | '/(admin)/admin/users/$userId/(tabs)/ratings'
+    | '/(admin)/admin/users/$userId/(tabs)/reports'
+    | '/(admin)/admin/users/$userId/(tabs)/ride'
+    | '/(admin)/admin/users/$userId/(pages)/edit/$'
+    | '/(admin)/admin/users/$userId/(pages)/edit/location'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -808,13 +809,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminAdminUsersIndexRouteImport
       parentRoute: typeof adminAdminRouteRoute
     }
-    '/(admin)/admin/users/$userId': {
-      id: '/(admin)/admin/users/$userId'
-      path: '/users/$userId'
-      fullPath: '/admin/users/$userId'
-      preLoaderRoute: typeof adminAdminUsersUserIdRouteImport
-      parentRoute: typeof adminAdminRouteRoute
-    }
     '/(admin)/admin/users/domain': {
       id: '/(admin)/admin/users/domain'
       path: '/users/domain'
@@ -836,89 +830,96 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicPasswordResetIdRouteImport
       parentRoute: typeof publicRouteRoute
     }
-    '/(admin)/admin/users/$userId/$': {
-      id: '/(admin)/admin/users/$userId/$'
+    '/(admin)/admin/users/$userId/(tabs)': {
+      id: '/(admin)/admin/users/$userId/(tabs)'
+      path: '/users/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsRouteRouteImport
+      parentRoute: typeof adminAdminRouteRoute
+    }
+    '/(admin)/admin/users/$userId/(pages)/edit': {
+      id: '/(admin)/admin/users/$userId/(pages)/edit'
+      path: '/users/$userId/edit'
+      fullPath: '/admin/users/$userId/edit'
+      preLoaderRoute: typeof adminAdminUsersUserIdpagesEditRouteImport
+      parentRoute: typeof adminAdminRouteRoute
+    }
+    '/(admin)/admin/users/$userId/(tabs)/$': {
+      id: '/(admin)/admin/users/$userId/(tabs)/$'
       path: '/$'
       fullPath: '/admin/users/$userId/$'
-      preLoaderRoute: typeof adminAdminUsersUserIdSplatRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsSplatRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/beeps': {
-      id: '/(admin)/admin/users/$userId/beeps'
+    '/(admin)/admin/users/$userId/(tabs)/beeps': {
+      id: '/(admin)/admin/users/$userId/(tabs)/beeps'
       path: '/beeps'
       fullPath: '/admin/users/$userId/beeps'
-      preLoaderRoute: typeof adminAdminUsersUserIdBeepsRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsBeepsRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/cars': {
-      id: '/(admin)/admin/users/$userId/cars'
+    '/(admin)/admin/users/$userId/(tabs)/cars': {
+      id: '/(admin)/admin/users/$userId/(tabs)/cars'
       path: '/cars'
       fullPath: '/admin/users/$userId/cars'
-      preLoaderRoute: typeof adminAdminUsersUserIdCarsRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsCarsRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/edit': {
-      id: '/(admin)/admin/users/$userId/edit'
-      path: '/edit'
-      fullPath: '/admin/users/$userId/edit'
-      preLoaderRoute: typeof adminAdminUsersUserIdEditRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
-    }
-    '/(admin)/admin/users/$userId/location': {
-      id: '/(admin)/admin/users/$userId/location'
+    '/(admin)/admin/users/$userId/(tabs)/location': {
+      id: '/(admin)/admin/users/$userId/(tabs)/location'
       path: '/location'
       fullPath: '/admin/users/$userId/location'
-      preLoaderRoute: typeof adminAdminUsersUserIdLocationRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsLocationRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/payments': {
-      id: '/(admin)/admin/users/$userId/payments'
+    '/(admin)/admin/users/$userId/(tabs)/payments': {
+      id: '/(admin)/admin/users/$userId/(tabs)/payments'
       path: '/payments'
       fullPath: '/admin/users/$userId/payments'
-      preLoaderRoute: typeof adminAdminUsersUserIdPaymentsRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsPaymentsRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/queue': {
-      id: '/(admin)/admin/users/$userId/queue'
+    '/(admin)/admin/users/$userId/(tabs)/queue': {
+      id: '/(admin)/admin/users/$userId/(tabs)/queue'
       path: '/queue'
       fullPath: '/admin/users/$userId/queue'
-      preLoaderRoute: typeof adminAdminUsersUserIdQueueRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsQueueRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/ratings': {
-      id: '/(admin)/admin/users/$userId/ratings'
+    '/(admin)/admin/users/$userId/(tabs)/ratings': {
+      id: '/(admin)/admin/users/$userId/(tabs)/ratings'
       path: '/ratings'
       fullPath: '/admin/users/$userId/ratings'
-      preLoaderRoute: typeof adminAdminUsersUserIdRatingsRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsRatingsRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/reports': {
-      id: '/(admin)/admin/users/$userId/reports'
+    '/(admin)/admin/users/$userId/(tabs)/reports': {
+      id: '/(admin)/admin/users/$userId/(tabs)/reports'
       path: '/reports'
       fullPath: '/admin/users/$userId/reports'
-      preLoaderRoute: typeof adminAdminUsersUserIdReportsRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsReportsRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/ride': {
-      id: '/(admin)/admin/users/$userId/ride'
+    '/(admin)/admin/users/$userId/(tabs)/ride': {
+      id: '/(admin)/admin/users/$userId/(tabs)/ride'
       path: '/ride'
       fullPath: '/admin/users/$userId/ride'
-      preLoaderRoute: typeof adminAdminUsersUserIdRideRouteImport
-      parentRoute: typeof adminAdminUsersUserIdRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdtabsRideRouteImport
+      parentRoute: typeof adminAdminUsersUserIdtabsRouteRoute
     }
-    '/(admin)/admin/users/$userId/edit/$': {
-      id: '/(admin)/admin/users/$userId/edit/$'
+    '/(admin)/admin/users/$userId/(pages)/edit/$': {
+      id: '/(admin)/admin/users/$userId/(pages)/edit/$'
       path: '/$'
       fullPath: '/admin/users/$userId/edit/$'
-      preLoaderRoute: typeof adminAdminUsersUserIdEditSplatRouteImport
-      parentRoute: typeof adminAdminUsersUserIdEditRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdpagesEditSplatRouteImport
+      parentRoute: typeof adminAdminUsersUserIdpagesEditRoute
     }
-    '/(admin)/admin/users/$userId/edit/location': {
-      id: '/(admin)/admin/users/$userId/edit/location'
+    '/(admin)/admin/users/$userId/(pages)/edit/location': {
+      id: '/(admin)/admin/users/$userId/(pages)/edit/location'
       path: '/location'
       fullPath: '/admin/users/$userId/edit/location'
-      preLoaderRoute: typeof adminAdminUsersUserIdEditLocationRouteImport
-      parentRoute: typeof adminAdminUsersUserIdEditRoute
+      preLoaderRoute: typeof adminAdminUsersUserIdpagesEditLocationRouteImport
+      parentRoute: typeof adminAdminUsersUserIdpagesEditRoute
     }
   }
 }
@@ -973,52 +974,56 @@ const adminAdminLeaderboardsRouteWithChildren =
     adminAdminLeaderboardsRouteChildren,
   )
 
-interface adminAdminUsersUserIdEditRouteChildren {
-  adminAdminUsersUserIdEditSplatRoute: typeof adminAdminUsersUserIdEditSplatRoute
-  adminAdminUsersUserIdEditLocationRoute: typeof adminAdminUsersUserIdEditLocationRoute
+interface adminAdminUsersUserIdtabsRouteRouteChildren {
+  adminAdminUsersUserIdtabsSplatRoute: typeof adminAdminUsersUserIdtabsSplatRoute
+  adminAdminUsersUserIdtabsBeepsRoute: typeof adminAdminUsersUserIdtabsBeepsRoute
+  adminAdminUsersUserIdtabsCarsRoute: typeof adminAdminUsersUserIdtabsCarsRoute
+  adminAdminUsersUserIdtabsLocationRoute: typeof adminAdminUsersUserIdtabsLocationRoute
+  adminAdminUsersUserIdtabsPaymentsRoute: typeof adminAdminUsersUserIdtabsPaymentsRoute
+  adminAdminUsersUserIdtabsQueueRoute: typeof adminAdminUsersUserIdtabsQueueRoute
+  adminAdminUsersUserIdtabsRatingsRoute: typeof adminAdminUsersUserIdtabsRatingsRoute
+  adminAdminUsersUserIdtabsReportsRoute: typeof adminAdminUsersUserIdtabsReportsRoute
+  adminAdminUsersUserIdtabsRideRoute: typeof adminAdminUsersUserIdtabsRideRoute
 }
 
-const adminAdminUsersUserIdEditRouteChildren: adminAdminUsersUserIdEditRouteChildren =
+const adminAdminUsersUserIdtabsRouteRouteChildren: adminAdminUsersUserIdtabsRouteRouteChildren =
   {
-    adminAdminUsersUserIdEditSplatRoute: adminAdminUsersUserIdEditSplatRoute,
-    adminAdminUsersUserIdEditLocationRoute:
-      adminAdminUsersUserIdEditLocationRoute,
+    adminAdminUsersUserIdtabsSplatRoute: adminAdminUsersUserIdtabsSplatRoute,
+    adminAdminUsersUserIdtabsBeepsRoute: adminAdminUsersUserIdtabsBeepsRoute,
+    adminAdminUsersUserIdtabsCarsRoute: adminAdminUsersUserIdtabsCarsRoute,
+    adminAdminUsersUserIdtabsLocationRoute:
+      adminAdminUsersUserIdtabsLocationRoute,
+    adminAdminUsersUserIdtabsPaymentsRoute:
+      adminAdminUsersUserIdtabsPaymentsRoute,
+    adminAdminUsersUserIdtabsQueueRoute: adminAdminUsersUserIdtabsQueueRoute,
+    adminAdminUsersUserIdtabsRatingsRoute:
+      adminAdminUsersUserIdtabsRatingsRoute,
+    adminAdminUsersUserIdtabsReportsRoute:
+      adminAdminUsersUserIdtabsReportsRoute,
+    adminAdminUsersUserIdtabsRideRoute: adminAdminUsersUserIdtabsRideRoute,
   }
 
-const adminAdminUsersUserIdEditRouteWithChildren =
-  adminAdminUsersUserIdEditRoute._addFileChildren(
-    adminAdminUsersUserIdEditRouteChildren,
+const adminAdminUsersUserIdtabsRouteRouteWithChildren =
+  adminAdminUsersUserIdtabsRouteRoute._addFileChildren(
+    adminAdminUsersUserIdtabsRouteRouteChildren,
   )
 
-interface adminAdminUsersUserIdRouteChildren {
-  adminAdminUsersUserIdSplatRoute: typeof adminAdminUsersUserIdSplatRoute
-  adminAdminUsersUserIdBeepsRoute: typeof adminAdminUsersUserIdBeepsRoute
-  adminAdminUsersUserIdCarsRoute: typeof adminAdminUsersUserIdCarsRoute
-  adminAdminUsersUserIdEditRoute: typeof adminAdminUsersUserIdEditRouteWithChildren
-  adminAdminUsersUserIdLocationRoute: typeof adminAdminUsersUserIdLocationRoute
-  adminAdminUsersUserIdPaymentsRoute: typeof adminAdminUsersUserIdPaymentsRoute
-  adminAdminUsersUserIdQueueRoute: typeof adminAdminUsersUserIdQueueRoute
-  adminAdminUsersUserIdRatingsRoute: typeof adminAdminUsersUserIdRatingsRoute
-  adminAdminUsersUserIdReportsRoute: typeof adminAdminUsersUserIdReportsRoute
-  adminAdminUsersUserIdRideRoute: typeof adminAdminUsersUserIdRideRoute
+interface adminAdminUsersUserIdpagesEditRouteChildren {
+  adminAdminUsersUserIdpagesEditSplatRoute: typeof adminAdminUsersUserIdpagesEditSplatRoute
+  adminAdminUsersUserIdpagesEditLocationRoute: typeof adminAdminUsersUserIdpagesEditLocationRoute
 }
 
-const adminAdminUsersUserIdRouteChildren: adminAdminUsersUserIdRouteChildren = {
-  adminAdminUsersUserIdSplatRoute: adminAdminUsersUserIdSplatRoute,
-  adminAdminUsersUserIdBeepsRoute: adminAdminUsersUserIdBeepsRoute,
-  adminAdminUsersUserIdCarsRoute: adminAdminUsersUserIdCarsRoute,
-  adminAdminUsersUserIdEditRoute: adminAdminUsersUserIdEditRouteWithChildren,
-  adminAdminUsersUserIdLocationRoute: adminAdminUsersUserIdLocationRoute,
-  adminAdminUsersUserIdPaymentsRoute: adminAdminUsersUserIdPaymentsRoute,
-  adminAdminUsersUserIdQueueRoute: adminAdminUsersUserIdQueueRoute,
-  adminAdminUsersUserIdRatingsRoute: adminAdminUsersUserIdRatingsRoute,
-  adminAdminUsersUserIdReportsRoute: adminAdminUsersUserIdReportsRoute,
-  adminAdminUsersUserIdRideRoute: adminAdminUsersUserIdRideRoute,
-}
+const adminAdminUsersUserIdpagesEditRouteChildren: adminAdminUsersUserIdpagesEditRouteChildren =
+  {
+    adminAdminUsersUserIdpagesEditSplatRoute:
+      adminAdminUsersUserIdpagesEditSplatRoute,
+    adminAdminUsersUserIdpagesEditLocationRoute:
+      adminAdminUsersUserIdpagesEditLocationRoute,
+  }
 
-const adminAdminUsersUserIdRouteWithChildren =
-  adminAdminUsersUserIdRoute._addFileChildren(
-    adminAdminUsersUserIdRouteChildren,
+const adminAdminUsersUserIdpagesEditRouteWithChildren =
+  adminAdminUsersUserIdpagesEditRoute._addFileChildren(
+    adminAdminUsersUserIdpagesEditRouteChildren,
   )
 
 interface adminAdminRouteRouteChildren {
@@ -1030,7 +1035,6 @@ interface adminAdminRouteRouteChildren {
   adminAdminBeepsActiveRoute: typeof adminAdminBeepsActiveRoute
   adminAdminRatingsRatingIdRoute: typeof adminAdminRatingsRatingIdRoute
   adminAdminReportsReportIdRoute: typeof adminAdminReportsReportIdRoute
-  adminAdminUsersUserIdRoute: typeof adminAdminUsersUserIdRouteWithChildren
   adminAdminUsersDomainRoute: typeof adminAdminUsersDomainRoute
   adminAdminBeepersIndexRoute: typeof adminAdminBeepersIndexRoute
   adminAdminBeepsIndexRoute: typeof adminAdminBeepsIndexRoute
@@ -1040,6 +1044,8 @@ interface adminAdminRouteRouteChildren {
   adminAdminRatingsIndexRoute: typeof adminAdminRatingsIndexRoute
   adminAdminReportsIndexRoute: typeof adminAdminReportsIndexRoute
   adminAdminUsersIndexRoute: typeof adminAdminUsersIndexRoute
+  adminAdminUsersUserIdtabsRouteRoute: typeof adminAdminUsersUserIdtabsRouteRouteWithChildren
+  adminAdminUsersUserIdpagesEditRoute: typeof adminAdminUsersUserIdpagesEditRouteWithChildren
 }
 
 const adminAdminRouteRouteChildren: adminAdminRouteRouteChildren = {
@@ -1051,7 +1057,6 @@ const adminAdminRouteRouteChildren: adminAdminRouteRouteChildren = {
   adminAdminBeepsActiveRoute: adminAdminBeepsActiveRoute,
   adminAdminRatingsRatingIdRoute: adminAdminRatingsRatingIdRoute,
   adminAdminReportsReportIdRoute: adminAdminReportsReportIdRoute,
-  adminAdminUsersUserIdRoute: adminAdminUsersUserIdRouteWithChildren,
   adminAdminUsersDomainRoute: adminAdminUsersDomainRoute,
   adminAdminBeepersIndexRoute: adminAdminBeepersIndexRoute,
   adminAdminBeepsIndexRoute: adminAdminBeepsIndexRoute,
@@ -1061,6 +1066,10 @@ const adminAdminRouteRouteChildren: adminAdminRouteRouteChildren = {
   adminAdminRatingsIndexRoute: adminAdminRatingsIndexRoute,
   adminAdminReportsIndexRoute: adminAdminReportsIndexRoute,
   adminAdminUsersIndexRoute: adminAdminUsersIndexRoute,
+  adminAdminUsersUserIdtabsRouteRoute:
+    adminAdminUsersUserIdtabsRouteRouteWithChildren,
+  adminAdminUsersUserIdpagesEditRoute:
+    adminAdminUsersUserIdpagesEditRouteWithChildren,
 }
 
 const adminAdminRouteRouteWithChildren = adminAdminRouteRoute._addFileChildren(

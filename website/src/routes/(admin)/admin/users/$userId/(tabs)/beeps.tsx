@@ -12,7 +12,7 @@ import { TableEmpty } from "@/components/TableEmpty";
 import { Table } from "@heroui/react";
 import { BasicUser } from "@/components/BasicUser";
 
-export const Route = createFileRoute("/(admin)/admin/users/$userId/beeps")({
+export const Route = createFileRoute("/(admin)/admin/users/$userId/(tabs)/beeps")({
   component: BeepsTable,
 });
 

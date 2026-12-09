@@ -13,7 +13,7 @@ import { TableError } from "@/components/TableError";
 import { keepPreviousData } from "@tanstack/react-query";
 import { Table } from "@heroui/react";
 
-export const Route = createFileRoute("/(admin)/admin/users/$userId/cars")({
+export const Route = createFileRoute("/(admin)/admin/users/$userId/(tabs)/cars")({
   component: CarsTable,
 });
 

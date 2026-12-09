@@ -6,7 +6,7 @@ import { Alert } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { orpc } from "@/utils/orpc";
 
-export const Route = createFileRoute('/(admin)/admin/users/$userId/location')({
+export const Route = createFileRoute('/(admin)/admin/users/$userId/(tabs)/location')({
   component: LocationView,
 });
 

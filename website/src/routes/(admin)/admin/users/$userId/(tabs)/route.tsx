@@ -20,7 +20,7 @@ import {
   Link,
 } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/(admin)/admin/users/$userId")({
+export const Route = createFileRoute("/(admin)/admin/users/$userId/(tabs)")({
   component: User,
   ssr: false,
 });
@@ -121,10 +121,6 @@ function User() {
   const foundTabIndex = tabs.findIndex((tab) => pathname.endsWith(tab));
 
   const currentTabIndex = foundTabIndex === -1 ? 0 : foundTabIndex;
-
-  if (pathname.includes("/edit")) {
-    return <Outlet />;
-  }
 
   if (error) {
     return (

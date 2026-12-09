@@ -19,7 +19,7 @@ import {
 
 type Values = RouterInputs["user"]["editAdmin"]["data"];
 
-export const Route = createFileRoute("/(admin)/admin/users/$userId/edit/$")({
+export const Route = createFileRoute("/(admin)/admin/users/$userId/(pages)/edit/$")({
   component: EditDetails,
 });
 

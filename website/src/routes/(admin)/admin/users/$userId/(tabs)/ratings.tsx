@@ -1,30 +1,30 @@
 import { useState } from "react";
 import { orpc } from "@/utils/orpc";
-import { Indicator } from "@/components/Indicator";
-import { DateTime } from "luxon";
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { printStars } from "@/utils/utils";
+import { createFileRoute } from "@tanstack/react-router"
 import { PaginationFooter } from "@/components/PaginationFooter";
 import { TableLoading } from "@/components/TableLoading";
 import { TableError } from "@/components/TableError";
 import { TableEmpty } from "@/components/TableEmpty";
-import { ReportMenu } from "@/components/ReportMenu";
-import { DeleteReportDialog } from "@/components/DeleteReportDialog";
+import { RatingMenu } from "@/components/RatingMenu";
+import { DeleteRatingDialog } from "@/components/DeleteRatingDialog";
+import { DateTime } from "luxon";
+import { useQuery } from "@tanstack/react-query";
 import { Table } from "@heroui/react";
 import { BasicUser } from "@/components/BasicUser";
 
-export const Route = createFileRoute("/(admin)/admin/users/$userId/reports")({
-  component: ReportsTable,
+export const Route = createFileRoute("/(admin)/admin/users/$userId/(tabs)/ratings")({
+  component: RatingsTable,
 });
 
-function ReportsTable() {
+function RatingsTable() {
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [selectedRatingId, setSelectedRatingId] = useState<string>();
+
   const { userId } = Route.useParams();
 
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [selectedReportId, setSelectedReportId] = useState<string>();
-
   const { data, isLoading, error } = useQuery(
-    orpc.report.reports.queryOptions({
+    orpc.rating.ratings.queryOptions({
       input: {
         userId,
         page: currentPage,
@@ -36,46 +36,44 @@ function ReportsTable() {
   return (
     <div className="flex flex-col gap-2">
       <PaginationFooter
-        page={currentPage}
-        pages={data?.pages}
         results={data?.results}
         pageSize={data?.pageSize}
+        pages={data?.pages}
+        page={currentPage}
         onPageChange={setCurrentPage}
       />
       <Table>
         <Table.ScrollContainer>
-          <Table.Content aria-label="User reports">
+          <Table.Content aria-label="User ratings">
             <Table.Header>
-              <Table.Column isRowHeader>Reporter</Table.Column>
-              <Table.Column>Reported</Table.Column>
-              <Table.Column>Reason</Table.Column>
+              <Table.Column isRowHeader>Rater</Table.Column>
+              <Table.Column>Rated</Table.Column>
+              <Table.Column>Message</Table.Column>
+              <Table.Column>Stars</Table.Column>
               <Table.Column>Date</Table.Column>
-              <Table.Column>Resolved</Table.Column>
               <Table.Column />
             </Table.Header>
             <Table.Body>
             {isLoading && <TableLoading colSpan={6} />}
             {error && <TableError colSpan={6} error={error.message} />}
             {data?.results === 0 && <TableEmpty colSpan={6} />}
-            {data?.reports.map((report) => (
-              <Table.Row key={report.id}>
+            {data?.ratings.map((rating) => (
+              <Table.Row key={rating.id}>
                 <Table.Cell>
-                  <BasicUser user={report.reporter} />
+                  <BasicUser user={rating.rater} />
                 </Table.Cell>
                 <Table.Cell>
-                  <BasicUser user={report.reported} />
+                  <BasicUser user={rating.rated} />
                 </Table.Cell>
-                <Table.Cell>{report.reason}</Table.Cell>
+                <Table.Cell>{rating.message ?? "N/A"}</Table.Cell>
+                <Table.Cell>{printStars(rating.stars)}</Table.Cell>
                 <Table.Cell>
-                  {DateTime.fromJSDate(report.timestamp).toRelative()}
-                </Table.Cell>
-                <Table.Cell>
-                  <Indicator color={report.handled ? "green" : "red"} />
+                  {DateTime.fromJSDate(rating.timestamp).toRelative()}
                 </Table.Cell>
                 <Table.Cell className="text-right">
-                  <ReportMenu
-                    reportId={report.id}
-                    onDelete={() => setSelectedReportId(report.id)}
+                  <RatingMenu
+                    ratingId={rating.id}
+                    onDelete={() => setSelectedRatingId(rating.id)}
                   />
                 </Table.Cell>
               </Table.Row>
@@ -85,16 +83,16 @@ function ReportsTable() {
         </Table.ScrollContainer>
       </Table>
       <PaginationFooter
-        page={currentPage}
-        pages={data?.pages}
         results={data?.results}
         pageSize={data?.pageSize}
+        pages={data?.pages}
+        page={currentPage}
         onPageChange={setCurrentPage}
       />
-      <DeleteReportDialog
-        id={selectedReportId ?? ""}
-        isOpen={selectedReportId !== undefined}
-        onClose={() => setSelectedReportId(undefined)}
+      <DeleteRatingDialog
+        id={selectedRatingId}
+        onClose={() => setSelectedRatingId(undefined)}
+        isOpen={selectedRatingId !== undefined}
       />
     </div>
   );

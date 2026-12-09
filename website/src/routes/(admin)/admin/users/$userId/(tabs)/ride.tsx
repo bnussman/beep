@@ -12,7 +12,7 @@ import { BasicUser } from "@/components/BasicUser";
 import { DateTime } from "luxon";
 import { Alert, Tooltip, Typography } from "@heroui/react";
 
-export const Route = createFileRoute("/(admin)/admin/users/$userId/ride")({
+export const Route = createFileRoute("/(admin)/admin/users/$userId/(tabs)/ride")({
   component: Ride,
 });
 

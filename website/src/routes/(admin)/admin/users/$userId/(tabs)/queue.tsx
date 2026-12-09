@@ -11,7 +11,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Table } from "@heroui/react";
 import { BasicUser } from "@/components/BasicUser";
 
-export const Route = createFileRoute("/(admin)/admin/users/$userId/queue")({
+export const Route = createFileRoute("/(admin)/admin/users/$userId/(tabs)/queue")({
   component: QueueTable,
 });
 

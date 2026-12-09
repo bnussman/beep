@@ -6,7 +6,7 @@ import { getFormattedRating, printStars } from "@/utils/utils";
 import { orpc } from "@/utils/orpc";
 import { Loading } from "@/components/Loading";
 
-export const Route = createFileRoute('/(admin)/admin/users/$userId/$')({
+export const Route = createFileRoute('/(admin)/admin/users/$userId/(tabs)/$')({
   component: Details,
   ssr: false,
 });
