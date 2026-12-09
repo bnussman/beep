@@ -1,5 +1,4 @@
 import { Pagination } from "@heroui/react";
-import { DEFAULT_PAGE_SIZE } from "../../../api/src/utilities/constants";
 
 interface Props {
   page: number | undefined;
@@ -11,7 +10,7 @@ interface Props {
 
 export function PaginationFooter(props: Props) {
   const {
-    pageSize = DEFAULT_PAGE_SIZE,
+    pageSize = 25,
     page = 1,
     pages = 1,
     results = 0

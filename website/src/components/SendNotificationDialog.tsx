@@ -1,6 +1,6 @@
-import { RouterInputs } from "../../../api/src";
+import { RouterInputs } from "@beep/api";
 import { useMutation } from "@tanstack/react-query";
-import { orpc } from "../utils/orpc";
+import { orpc } from "@/utils/orpc";
 import { ORPCError } from "@orpc/client";
 import { useForm, Controller } from "react-hook-form";
 import {

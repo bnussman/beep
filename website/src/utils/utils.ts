@@ -1,5 +1,5 @@
-import { ChipProps } from "@heroui/react";
-import { RouterOutputs } from "../../../api/src";
+import type { ChipProps } from "@heroui/react";
+import type { RouterOutputs } from "@beep/api";
 
 /**
  * Determine the mobile operating system.

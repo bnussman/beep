@@ -1,6 +1,6 @@
 import { Marker } from "./Marker";
 import { Map } from "./Map";
-import { RouterOutputs } from "../../../api/src";
+import { RouterOutputs } from "@beep/api";
 
 interface Props {
   beepers: RouterOutputs["rider"]["beepers"];
