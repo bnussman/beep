@@ -5,12 +5,12 @@
     "typecheck": "tsc"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@pulumi/docker": "5.3.0",
-    "@pulumi/kubernetes": "4.34.3",
-    "@pulumi/pulumi": "3.277.0"
+    "@pulumi/kubernetes": "4.35.1",
+    "@pulumi/pulumi": "3.279.0"
   }
 }

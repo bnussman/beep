@@ -13,7 +13,7 @@
   "devDependencies": {
     "@types/bun": "^1.4.5",
     "@types/pg": "^8.23.1",
-    "@types/validator": "^13.15.10",
+    "@types/validator": "^13.15.11",
     "drizzle-kit": "1.0.0-rc.6",
     "typescript": "^7.0.2"
   },
@@ -30,10 +30,10 @@
     "@sentry/bun": "^11.16.0",
     "car-info": "0.2.7",
     "drizzle-orm": "1.0.0-rc.6",
-    "jose": "^6.2.18",
-    "nodemailer": "^10.6.1",
+    "jose": "^6.3.1",
+    "nodemailer": "^10.6.5",
     "pg": "^8.23.1",
-    "redis": "6.3.1",
+    "redis": "6.4.0",
     "validator": "^13.15.35",
     "wkx": "^0.5.0",
     "zod": "^4.6.7"
