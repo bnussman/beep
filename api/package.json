@@ -15,7 +15,7 @@
     "@types/pg": "^8.23.1",
     "@types/validator": "^13.15.11",
     "drizzle-kit": "1.0.0-rc.6",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@banksnussman/osrm": "^0.0.4",
