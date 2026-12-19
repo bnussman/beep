@@ -11,7 +11,7 @@
     "db:push": "drizzle-kit push"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "@types/pg": "^8.23.1",
     "@types/validator": "^13.15.11",
     "drizzle-kit": "1.0.0-rc.6",
@@ -41,7 +41,7 @@
   "devEngines": {
     "runtime": {
       "name": "bun",
-      "version": "1.4.5",
+      "version": "1.5.0",
       "onFail": "download"
     }
   }
