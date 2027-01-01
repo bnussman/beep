@@ -1,7 +1,7 @@
 import * as Sentry from "@sentry/react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Constants from "expo-constants";
-import { COMMON_ERROR_STATUS_MAP, createORPCClient, DynamicLink, ORPCError } from '@orpc/client';
+import { COMMON_ERROR_STATUSES, createORPCClient, DynamicLink, ORPCError } from '@orpc/client';
 import { RPCLink } from '@orpc/client/fetch';
 import { RPCLink as WSRPCLink } from '@orpc/client/websocket'
 import { AppRouterClient, RouterOutputs } from '../../../api/src'
@@ -92,7 +92,7 @@ const wsLink = new WSRPCLink({
             return true; // Network/transport errors
           }
 
-          const statusCode = COMMON_ERROR_STATUS_MAP[ctx.error.code as keyof typeof COMMON_ERROR_STATUS_MAP] ?? 500;
+          const statusCode = COMMON_ERROR_STATUSES[ctx.error.code as keyof typeof COMMON_ERROR_STATUSES] ?? 500;
 
           return statusCode >= 500;
         },
